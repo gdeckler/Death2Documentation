@@ -1,8 +1,8 @@
 # Death 2 Documentation User Manual
 
-**Windows x64 · 1.0.0** · [Download the signed installer](https://github.com/gdeckler/Death2Documentation/releases/download/v1.0.0/Install-1.0.0.exe) · [Setup and rollback](#optional-setup-and-rollback) · [Release notes](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.0.0)
+**Windows x64 · 1.0.1** · [Download the signed installer](https://github.com/gdeckler/Death2Documentation/releases/download/v1.0.1/Install-1.0.1.exe) · [Setup and rollback](#optional-setup-and-rollback) · [Release notes](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.0.1)
 
-Press **F1** in the application to search these chapters offline. The Retail example works without a Power BI account.
+Press **F1** to search these chapters offline. You can keep the manual open while using the application. The Retail example works without a Power BI account.
 
 | Get started and explore | Author and publish | Install and manage |
 |---|---|---|
@@ -36,9 +36,9 @@ The app looks for an existing Death 2 perpetual license before starting its own 
 
 4. Choose **Add definition**. Enter “Revenue less cost of sales”, supply the owner alias “Finance” and choose **Approve both**.
 
-5. Choose **Generate guide**. The sample starts with eligible names selected. Select **Generate locally** and confirm.
+5. Choose **Generate guide**. The sample starts with eligible names selected. Choose **Review relationships**, read the Region and Orders row and choose **Select matching**. Check that one relationship is selected. Select **Generate locally** and confirm.
 
-6. Choose **Open guide** to launch **index.html**, select **Glossary** and find the approved definition.
+6. Choose **Open guide** to launch **index.html**. In **Glossary**, find the approved definition. Open **Relationships** and follow the line between Region and Orders. Open **Dependencies** and choose **Fit** for an overview of the connected entries.
 
 > The app reads definitions without changing the source, evaluating a query or removing an object. **Improved PBIT** creates a separate private template only after you review the selection.
 
@@ -208,13 +208,13 @@ For the security check, search this manual for **Check the West dispatch role**.
 
 Choose **Relationships** for the endpoints, cardinality, active state and filter direction of each model relationship. Click a table or endpoint to inspect it. Try **Active only** to exclude inactive joins. Choose **Expand table** for the edge list or **Export CSV** to save it.
 
-Choose **Dependencies** or **Trace dependencies** on an object. Add one or more objects with **Focus**. Follow **Inputs** to providers or **Impact** to consumers. Pick a depth and filter by report or type of link. A group of mutually dependent objects is marked as a cycle. The diagram stops at 200 objects. The paged edge list and CSV contain the full selected result within the chosen depth.
+Choose **Dependencies** or **Trace dependencies** on an object. Add one or more objects with **Focus**. Follow **Inputs** to providers or **Impact** to consumers. Pick a depth and filter by report or type of link. A group of mutually dependent objects is marked as a cycle. The desktop workspace draws up to 200 objects. The paged edge list and CSV contain the full selected result within the chosen depth. For the generated HTML diagram, see **Read the offline guide**.
 
 Drag the diagram background to pan. Use **+**, **−** or Ctrl and the mouse wheel to zoom. **Fit** centers the drawing. **Reset** restores the initial scope.
 
 An arrow shows filter propagation. A two-headed arrow indicates both directions. A question mark means the direction was indeterminate. An inactive relationship is still a model relationship.
 
-> Retail links Region and Orders through a hidden key. The technical guide can show this relationship. The business guide suppresses it because both endpoints must be visible and selected.
+> Retail links Region and Orders through a hidden key. In a business guide, choose **Generate guide → Review relationships** and approve the **tables only** row to draw the connection. The key columns stay private. A technical guide can show the full relationship, including the keys.
 
 ## Read DAX and Power Query
 
@@ -524,9 +524,18 @@ For the default technical review, **--measures** still works with **build**. A r
 
 ## Generate a business guide
 
-Choose **Generate guide** or press **Ctrl+E**. Business is the default. The built-in examples start with eligible values selected. For your own file, use the type filter and search to review names, terms, folders, formats, source descriptions and individual relationships. Only selected values are authorized. A glossary definition takes precedence over an approved source description.
+Choose **Generate guide** or press **Ctrl+E**. Business is the default. The built-in examples preselect ordinary eligible values. Links that omit hidden keys require an extra review. For your own file, use the type filter and search to review names, terms, folders, formats, source descriptions and individual relationships. Only selected values are authorized. A glossary definition takes precedence over an approved source description.
 
-**Select matching** applies to the current search and value type, including results beyond the first screen. Choosing a child includes its parents. Choosing a relationship includes both visible endpoints. Clearing a parent also removes its dependent selections. Check the counts before you confirm.
+**Select matching** applies to the current search and value type, including results beyond the first screen. Choosing a child includes its parents. Choosing a relationship includes both endpoints. Clearing a parent also removes its dependent selections. Check the counts before you confirm.
+
+### Review relationships before generating
+
+1. Look at the selected and eligible relationship counts. If you see zero selected, choose **Review relationships** to clear the search and show only eligible connections.
+2. Review the tables and direction. Check the individual rows you want, or use **Select matching** in this view after reviewing the list. A **tables only** row describes the connection without including the hidden key columns. You must approve these rows here, even if you previously selected all visible values.
+3. Check that the selected count has changed. Save the review set if you want to reuse these decisions. Generate a new guide and choose **Relationships**. On the Retail sample, approving the tables-only row connects Region to Orders.
+4. If no links are eligible, check that you opened a semantic model. A thin report alone may have no relationship metadata. Hidden tables, object-level security, incomplete security evidence and unresolved endpoints can exclude connections. For your own use, try a **technical** guide to see the resolved relationships available from the source. Keep private details local.
+
+Updating the app leaves earlier guides unchanged. An HTML file with no saved relationships cannot supply missing joins. Reopen the original source, review the selection and generate again.
 
 Choose an audience label and keep it consistent for comparison. **Generate locally** creates a private folder under LocalAppData in Death2Documentation and Guides. **Choose folder** allows a different private parent. Confirm the local generation, then choose **Open guide**. A new folder is created on every run.
 
@@ -578,6 +587,16 @@ Open **index.html** in a current browser. It works offline. The overview shows t
 Press **Ctrl+K** or **/** and type a name, synonym, folder or owner. Exact object names rank first. Use the down arrow to enter the results, then the arrows and Enter to open an entry. The address bar now holds a link to the object in this edition. Back restores your results and filters. Use **Reset** to clear the filters or **Export CSV** for the current results.
 
 **Glossary** links definitions to their objects. **Reports** has linked chart filters, pages and report measures. Technical editions also include the inspected packages. **Relationships** and **Dependencies** have separate diagrams and paged tables. Print uses the complete edge list for the selection. A partial status means the guide cannot account for all source references.
+
+### Explore every dependency
+
+**Dependencies** opens with every permitted link in this guide. Each arrow runs from a consumer to an input. Select the count of entries without dependency links to see the other objects. An entry without a link here may still be in use in the source.
+
+Choose **+ Focus** after selecting an entry. Pick **Inputs** to see what the entry uses or **Impact** to see what uses it. **Direct** shows one hop and **Transitive** follows all reachable links. Use **Show all dependencies** or **Reset** to clear a focus, report or link filter. **Relationships** can show **Active only**. Dashed lines indicate inactive relationships. A disconnected table has no connection in the current selection.
+
+Hover over a card or tab to it to highlight connected lines. Drag an empty part of the diagram to pan. Use **+**, **−**, **100%** or Ctrl and the mouse wheel to zoom. **Fit** shows the full drawing. On wide screens, click or drag the **Map** alongside a tall diagram to move to another part of it.
+
+For more than 1,600 nodes or 4,000 links, use **Draw all links** to expand the preview. The complete selection stays available in the edge list and **Export CSV**. Use **Show all rows** to read more than 40 links on one page and **Use pages** to switch back. Large drawings may take a few moments.
 
 On an entry, use **Lineage** to follow direct links and **Show details** to switch back. Where **Field use** is available, filter by report, table, use, field type and search text. A business guide counts only the fields, placements and consumers included for that audience. Screened formulas in **Report measures** and **Field use** require a technical guide with DAX enabled.
 
@@ -682,10 +701,19 @@ If you see **Trial ended**, check your Windows account and choose **Recheck lice
 
 1. Press **F1 → Updates**. Confirm **Installed version**. Choose **Check for updates** when you want to contact GitHub. No check runs automatically.
 2. The app requests the latest public stable release of **gdeckler/Death2Documentation**. No Microsoft sign-in, publishing token or license key is required. The check sends the product name and installed version. GitHub receives normal network request information.
-3. If a newer version is available, choose **View release** for its notes. **Save setup** downloads the Windows installer. **Save ZIP** downloads the portable package. Choose an existing local folder with no file of that name. Download options appear only for recognized packages with a published SHA-256 digest.
-4. The app rechecks the release, verifies the file size, digest and package details, then saves the file. A successful download does not launch or install anything. Save your work and close both authoring tools before updating. Use setup for an installed copy. Extract the ZIP into a new folder for a portable copy.
+3. If a newer version is available, choose **View release** to read the notes or **Later** to dismiss the offer without downloading. For an installer with a published SHA-256 digest, choose **Download and install on exit**. Leave the Updates tab open until verification completes. You can then close help and keep working.
+4. To change your mind, return to **Updates** and choose **Cancel installation on exit**. This clears the scheduled download. Save your work before closing Documentation.
+5. When the app asks whether to open setup, choose **Yes** to start the installer after exit, **No** to quit without updating, or **Cancel** to keep working with the update still scheduled. Closing just the manual while the main window is open keeps the app running.
+6. With **Yes**, the helper waits for the app to exit, checks the public release again and verifies the installer size, hash, version and Death 2 Software signature. Keep the network available. If verification fails, your existing copy remains unchanged. Open Updates and try again.
+7. Review the installation scope and terms in setup. The helper preselects **All users** for the shared installed copy. Setup asks for administrator approval when required. Close other copies of the desktop and command line before applying an update.
 
-**No public stable release** can mean the project is private or no stable release has been published. If GitHub limits requests, wait until the displayed reset time or open **Release history**. If a release changes during download, check again. For a failed verification, keep the earlier installation. The digest checks file integrity. It does not authenticate a software publisher.
+### Save a download for later
+
+**Save setup** saves the installer without scheduling it. **Save ZIP** downloads the portable package when available. Choose a local folder with no file of that name. The app rechecks the release, file size, digest and package details. Extract a ZIP into a fresh folder. Updating an installed copy leaves portable folders unchanged.
+
+Keep the matching **d2docs.exe** next to the desktop executable for installation on exit. If it is missing, use the complete installer or portable package. Version 1.0.0 supports saving a download. The exit choice starts in 1.0.1.
+
+**No public stable release** can mean the project is private or no stable release has been published. If GitHub limits requests, wait until the displayed reset time or open **Release history**. If a release changes during download, check again. For a failed verification, keep the earlier installation. For a manually saved installer, also check the publisher before you run it.
 
 [Release history](https://github.com/gdeckler/Death2Documentation/releases)
 
@@ -693,22 +721,32 @@ If you see **Trial ended**, check your Windows account and choose **Recheck lice
 
 ## Optional setup and rollback
 
-The **Install-1.0.0.exe** published on GitHub includes the desktop app, command line, offline manual, example guide and notices. Save setup outside the application folder. Use Windows x64 with .NET Framework 4.8. The app includes its own runtime. If you have a portable ZIP, extract it into a fresh folder.
+**Install-1.0.1.exe** includes the desktop app, command line, offline manual, example guide and notices. Save setup outside the application folder. Use Windows x64 with .NET Framework 4.8. The app includes its own runtime. If you have a portable ZIP, extract it into a fresh folder.
 
 ### Choose who can use the app
 
-1. Start setup normally. **Just me** is selected by default. It uses **%LOCALAPPDATA%\Programs\Death 2\Documentation\Current** and the **Death 2 Documentation** Start menu shortcut. It needs no administrator approval.
+1. Start setup normally. **Just me** is selected by default. It uses **%LOCALAPPDATA%\Programs\Death 2\Documentation\Current** and the **Death 2 Documentation** Start menu shortcut. The personal installation itself needs no administrator approval. The optional Power BI button has a separate administrator review.
 2. For a shared PC, select **All users**. Review **%ProgramFiles%\Death 2\Documentation\Current**. Windows may ask for administrator approval when you install, update, restore or remove. Complete the terms or confirmation in the administrator window. The Start menu shortcut is **Death 2 Documentation (all users)**.
-3. Choose **Install 1.0.0** or **Update to 1.0.0**. After accepting the terms and completing setup, choose **Open app**. If a shortcut could not be created, open **Death 2 Documentation.exe** in the displayed folder.
+3. Choose **Install 1.0.1** or **Update to 1.0.1**. After accepting the terms and completing setup, choose **Open app**. If a shortcut could not be created, open **Death 2 Documentation.exe** in the displayed folder.
 4. Keep setup for maintenance. Choose the original scope to see its active and saved versions. Changing the selection alone leaves the installation alone. A shared installation makes the program available across accounts. Each account retains its own project library, trial or license and settings.
 
-If both copies exist, check the shortcut name. Earlier installers created a personal copy. Choose **Just me** to update that copy in place. A second installation in **All users** leaves it intact. Close the app and CLI in every affected session before updating. A canceled Windows prompt makes no changes.
+If both copies exist, check the shortcut name. Installers before 1.0.0 created a personal copy. Choose **Just me** to update that copy in place. A second installation in **All users** leaves it intact. Close the app and CLI in every affected session before updating. A canceled Windows prompt makes no changes.
 
 ### Check the installer
 
-The published installer uses the Death 2 Software self-signed certificate. Windows can show an unknown publisher or an untrusted certificate chain. Compare the file's SHA-256 and the signing certificate's SHA-256 with the release notes. If they differ or a policy blocks setup, stop and ask your administrator. No change to Windows trust settings is required by the app. The signature covers the installer. The separate portable executables are unsigned.
+The signed installer uses the Death 2 Software self-signed certificate. Windows can show an unknown publisher or an untrusted certificate chain. Compare the file's SHA-256 and the signing certificate's SHA-256 with the release notes. If they differ or a policy blocks setup, stop and ask your administrator. No change to Windows trust settings is required by the app. The signature covers the installer. The separate portable executables are unsigned.
 
-Use **"Death 2 Documentation.exe" --manual** to open help without starting a trial. Use **--license** or **--updates** to open those settings directly. The setup and help windows open on the primary display. Discover a running Power BI Desktop instance through **Connect**. Setup adds no Power BI ribbon button.
+Use **"Death 2 Documentation.exe" --manual** to open help without starting a trial. Use **--license** or **--updates** to open those settings directly. The setup and help windows open on the primary display. You can always open a running Power BI Desktop instance through **Connect**.
+
+### Add the Power BI External Tools button
+
+1. In setup, choose the installation scope. **All users** starts with **Add to Power BI External Tools** checked. Leave it checked for a shared button.
+2. For **Just me**, select **Add a personal Power BI button (administrator approval)** if desired. Windows stores ribbon registrations in a shared folder, so an administrator must approve the button even for a personal copy. Declining that request leaves the personal application installed.
+3. Close and restart Power BI Desktop. Open a report with a local semantic model and choose **External Tools → Death 2 Documentation** or **Death 2 Documentation (Just me)**. The personal launcher opens the copy belonging to the account running Desktop. Run Desktop normally, without elevation.
+4. Confirm the model in Documentation. The app checks the Desktop process, local port and database. A matching saved report can also supply the layout. Save changes in Desktop and reopen the tool to refresh the layout. If the window has closed, the database has changed or the report has no local model, use **Connect** and choose the appropriate source.
+5. To change the button later, rerun the matching setup, select the same scope, then choose **Add button** or **Remove button**. Restart Desktop. Removing the personal ribbon entry affects every account on the PC. Removing just one personal installation leaves that shared registration available to other accounts. If you restore a pre-1.0.1 release, use **Connect**. Check the registration again after restoring a supported version.
+
+If a registration has been manually customized, setup preserves it. Ask the administrator who manages External Tools to review the entry. The portable ZIP adds no registration.
 
 ### Review terms before setup
 
@@ -781,7 +819,7 @@ An interrupted release can be removed only if the complete stage still matches t
 
 Select **Dark mode** or **Light mode** in the sidebar. Your choice is stored separately from Death 2 Measures. Press **F1** and choose **Appearance** for preview cards. The guide has its own browser theme.
 
-**F1** opens this manual. In the rule editor, connection picker, generator and library, F1 opens the related chapter. Close help to return to your work. **Ctrl+F** in the manual searches chapter titles and text. Use **Previous** and **Next chapter** to move through matching chapters. **Esc** closes help.
+**F1** opens this manual in a separate window. In the rule editor, connection picker, generator and library, F1 opens the related chapter. Keep the manual open beside the app and switch back to your work. Press F1 again in the same window to reuse the reader. Closing that window also closes its reader. **Ctrl+F** in the manual searches chapter titles and text. Use **Previous** and **Next chapter** to move through matching chapters. **Esc** closes help.
 
 **Ctrl+L** opens the project library. **Ctrl+O** opens a file. **Ctrl+K** or **Ctrl+F** searches the dictionary. **Alt+Left** returns through object links. **F5** reopens the current source. **Ctrl+S** saves a private glossary copy. **Ctrl+E** opens the generator.
 
