@@ -1,0 +1,1 @@
+Check the installed version of Microsoft Edge or Google Chrome when the PDF option is unavailable. If neither browser is available, leave PDF unchecked and choose HTML or Word to produce an offline guide.
