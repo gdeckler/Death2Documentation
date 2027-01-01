@@ -1,8 +1,8 @@
 # Death 2 Documentation User Manual
 
-**Windows x64 · 1.0.1** · [Download the signed installer](https://github.com/gdeckler/Death2Documentation/releases/download/v1.0.1/Install-1.0.1.exe) · [Setup and rollback](#optional-setup-and-rollback) · [Release notes](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.0.1)
+**Windows x64 · 1.1.0** · [Download the signed installer](https://github.com/gdeckler/Death2Documentation/releases/download/v1.1.0/Install-1.1.0.exe) · [Setup and rollback](#optional-setup-and-rollback) · [Release notes](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.1.0)
 
-Press **F1** to search these chapters offline. You can keep the manual open while using the application. The Retail example works without a Power BI account.
+Press **F1** to search these chapters offline. You can keep the manual open while using the application. With Retail open, try **Ctrl+J** to [write an executive summary offline](#try-it-in-30-seconds) and [choose your own report folder name](#name-the-report-folder).
 
 | Get started and explore | Author and publish | Install and manage |
 |---|---|---|
@@ -16,7 +16,7 @@ Press **F1** to search these chapters offline. You can keep the manual open whil
 | [Write a business glossary](#write-a-business-glossary) | [Read the offline guide](#read-the-offline-guide) | [Review shared definitions](#review-shared-definitions) |
 | [Optional AI description drafts](#optional-ai-description-drafts) | [Use the command line](#use-the-command-line) | [Connect to a running model](#connect-to-a-running-model) |
 | [Compare two revisions](#compare-two-revisions) | [Trial and shared perpetual license](#trial-and-shared-perpetual-license) | [Power BI Service and Fabric](#power-bi-service-and-fabric) |
-| [Review practices](#review-practices) | [Check for software updates](#check-for-software-updates) |  |
+| [Review practices](#review-practices) | [Check for software updates](#check-for-software-updates) | [AI documentation wizard](#ai-documentation-wizard) |
 
 ## Start with the Retail sample
 
@@ -25,6 +25,8 @@ Death 2 Documentation turns a file, a captured snapshot or a connected Power BI 
 For installation, search for **Choose who can use the app**. The examples under **Samples** work offline. Optional project examples with paths under **test-inputs** or **examples** illustrate expected results for the separate development project. These files are outside the installer.
 
 The app looks for an existing Death 2 perpetual license before starting its own 60-day trial. Choose the shield in the lower-right corner to check your status. Press **F1 → Updates** for a manual release check.
+
+For a quick 1.1.0 walkthrough, press **Ctrl+J** or search this manual for **AI documentation wizard**. The offline outline example works without a model.
 
 ### Your first five minutes
 
@@ -345,6 +347,53 @@ Press **Ctrl+S** or choose **Save copy**. Use a new JSON filename outside the so
 
 > Definitions live in memory until you save a private copy. Treat the glossary and selection files as trusted private editorial records. Approval in this preview is a local reviewer decision.
 
+## AI documentation wizard
+
+Open a project and choose **AI wizard** in the left rail, or press **Ctrl+J**. The wizard checks the open capture. No provider runs during a scan, guide generation or export. The wizard never writes to a semantic model or report.
+
+### Try it in 30 seconds
+
+1. With the Retail sample open, choose **AI wizard → Executive summary**. The panel shows the visible table, measure and report counts.
+2. Choose **Use outline**. This creates an editable starting point locally using a template. No model, sign-in or internet access is required. Check the wording and choose **Approve text**.
+3. Choose **Generate guide**. For a private example, select **Private technical guide → Approved guide notes**. In **Output**, enter **Retail – First review** as the **Report folder name** or leave it blank. Choose **Generate locally**, confirm the destination, then **Open guide**. Check the executive summary on Overview and open **Guide notes**.
+4. To share a business guide, choose **Review guide notes** and check only the approved notes intended for your readers. For Retail, choose **Review relationships → Select matching** to include the Region and Orders connection without exposing the hidden key. Give the second guide its own folder name.
+
+### Write for a whole model
+
+1. Choose **Definitions**, leave search empty and choose **Missing** to fill gaps. **All states** also lets you propose replacements for approved definitions. The count covers eligible objects across the current project. To narrow the list, type a table or model name in the search field. Hidden objects, inaccessible objects, role rules and uncertain object security are excluded.
+2. Choose **Draft matching with AI** to review the matching selection, or choose **Draft with AI** for the current object. Eligibility protects shared terms and unfinished edits. Use the regular glossary editor for shared terms.
+3. Choose a transfer method as described under **Optional AI description drafts**. The provider starts **Off**. The preview identifies the requested task, the screened evidence, and each local E number. The local key maps numbers back to objects. A batch holds up to 12 items. If long formulas push the preview above 40,000 characters, the wizard splits the selection into smaller previews. Each one requires a new decision. Approval covers exactly one transfer. Finish or discard the batch before previewing the next one.
+4. Edit the returned suggestions and tick the ones you want. Choose **Keep selected drafts** and close the draft window. Choose **Drafts** to return to unfinished work. Saved suggestions are private drafts until you choose **Approve text**. A definition also needs an **Owner alias**. This signs the definition and its primary link.
+5. For a local alternative, **Create offline outlines** fills only missing matching tasks. **Use outline** fills one edit box. Outlines are generated from metadata and templates without AI. They can be incomplete. Review them against the model before use.
+6. For model-wide work, choose **Review drafts** after retaining proposals. Read each item and check only the ones to sign. Supply an owner alias for unassigned definitions. Existing owners are preserved. **Approve selected** applies the checked decisions together. A stale or incomplete decision stops the batch.
+
+Changing topics clears the text and state filters. Your unsaved text stays with its task in this window. Save drafts before closing. After closing the wizard press **Ctrl+S** to save the review file.
+
+### Choose the evidence
+
+- **Business DAX** describes what a calculation means to a reader. **Technical DAX** explains operations, references and checks for filter context, blanks or totals. Use the link under the evidence to switch styles for the same object. Approve each style separately. The wizard does not run DAX. In the dictionary, select an eligible calculation and choose **Explain DAX** to open its two styles.
+- **Executive summary** covers a visible model, examples of metrics ranked by observed visual references, and linked report coverage. When only a report is available the summary uses layout evidence. Confirm the business purpose with the owner. A model summary counts measures defined in that model. It lists report-local measures separately. Retail has 11 model measures plus two report-local measures. Business Overview counts all 13 included measures. The technical guide also lists one hidden measure, for 14 total. Hidden measures stay outside the wizard.
+- **Report description** covers a report and its visible pages. **Page description** covers its mix of visuals and observed fields. Layout evidence alone cannot establish interaction behavior, data values or trends.
+- **Change summary** compares two compatible captures in this window. For a sample choose **Retail → Changes → Compare with Revised → Draft change summary**. Inspect the expression edits, affected consumers and proposed validation. A missing observation can reflect partial coverage. The short earlier-capture reference identifies the comparison. A guide manifest baseline is a separate comparison of published editions. To compare previously generated documentation, select **Compare guides**. Choose the earlier manifest.json and then the later manifest.json. Keep both complete folders. The wizard checks each file and requires the same project, audience, profile and stable identity. Review the entry changes by category. Only aggregate evidence is used from these guides. The wizard counts only eligible objects. In Retail → Revised, Changes lists ten differences. The summary counts eight because a partition was added and another removed. Those operational details stay outside the prompt. A note can appear under Changes even when you did not select a separate guide baseline.
+- **Practice advice** uses the current profile from **Practices** and general checks. Try Death 2 Recommended, Documenter Compatibility or Custom Enterprise. The evidence includes the rule and observed context. A custom predicate, private title and its advice stay local. Test any recommendation on a copy. The wizard cannot hide fields, rewrite DAX or change a model.
+- **Documentation quality** flags absent or vague wording, repeated definitions, inconsistent meanings, conflicting aliases, differences from the source and outdated links. It checks visible glossary targets. Select a flag and choose **Review definition** to correct the actual text. Approving a quality note documents the concern and does not correct the definition. Use **Refresh** after edits. A flag is a question for a reviewer, not proof of an error.
+
+### Review privacy and keep your work
+
+The right panel can show more than the AI request. **Preview request** is the exact outgoing text. Names are excluded by default. **Include object names** can add related field, page and table names. **Include screened DAX** requires names and can expose business logic. Unsupported or sensitive expressions stay out. Source descriptions, free-form custom rules, Power Query text, memberships, security conditions and data rows are excluded. A local server can forward prompts. Only use a provider you trust. The app includes no paid service.
+
+Use **Save draft** to keep unfinished wording without replacing an approved note. **Reset** reverts the edit box. **Discard draft** removes the proposed note. **Withdraw approval** removes it from subsequent guides. For definitions use **Glossary → Review queue**. Close the wizard and press **Ctrl+S** to save a private review JSON. Keep a separate copy of the public reviewer keys as described under **Save your work**. Restore trusted keys and load this JSON to reopen the approvals. Older files without notes still work. Keep an original when sharing files with older app versions.
+
+Use **Saved notes** to find retained notes across comparisons and profiles. Filter by approval state and review or withdraw text. Close without applying to cancel withdrawals. **Apply changes** updates this session. Save a private copy to keep the change.
+
+### Include approved notes
+
+**Business guide**. Choose **Review guide notes** or open the **Guide notes** value filter. Review every word, including related names mentioned inside the text, for this audience. Select the summaries, business DAX, report and page notes you want to share. Selecting a note selects the target and required parent names. A note is a separate sharing decision from the object's name and glossary term. Private DAX explanations, practice advice, change and quality notes are unavailable here.
+
+**Private technical guide**. Select **Approved guide notes** to include all current approved notes. This option can reveal technical details even if the separate raw formula options are off. Keep this guide inside the authorized team. In the command line, use **--guide-notes** on a technical build with your saved **--glossary** and trusted **--reviewers** files. Automation reads approved text and never sends a request.
+
+**Read the output**. Use **Guide notes** in the HTML guide, search by topic or object, or follow the link to the dictionary. Notes also appear in Markdown under guide-notes.md and object pages, in tables/guide-notes.csv, and in Word and PDF when selected. No approval keys, drafts or request history appear in these notes. A changed capture requires review again. Regenerate a guide after edits. Previously generated files stay unchanged.
+
 ## Optional AI description drafts
 
 Choose **Glossary → AI drafts** or **Draft with AI** beside an object. The provider starts **Off**. Searching, editing by hand and generating a guide never call a model.
@@ -539,6 +588,12 @@ Updating the app leaves earlier guides unchanged. An HTML file with no saved rel
 
 Choose an audience label and keep it consistent for comparison. **Generate locally** creates a private folder under LocalAppData in Death2Documentation and Guides. **Choose folder** allows a different private parent. Confirm the local generation, then choose **Open guide**. A new folder is created on every run.
 
+### Name the report folder
+
+In **Generate guide → Output**, enter a **Report folder name (optional)** such as **Retail – Board review**. The same field works for business and technical guides. Choose **Generate locally** to create that name under the app's Guides folder, or **Choose folder** to pick a parent location. The confirmation shows the exact destination. Open the named folder from **Local guides** later.
+
+Leave the field blank for the usual dated Business or Technical name. Enter one folder name without a path. Windows reserved names, invalid characters, leading or trailing spaces and a trailing period are not accepted. If a file or folder already uses the name, change it or choose another parent. The app leaves existing contents untouched. The local name does not change the guide title, audience or GitHub destination.
+
 **Markdown diagram images** adds a static SVG to each Markdown graph page with eligible links. The diagram centers on the object with the most links and shows up to eight links on each side. The full linked list follows it. Keep the assets folder with the Markdown, or uncheck the option for an all-text map. HTML has its own interactive diagrams.
 
 ### Repeat an approved build
@@ -549,7 +604,7 @@ Choose **Save review set** to write selection.json, glossary.json and reviewers.
 
 ## Generate a technical guide
 
-Choose **Private technical guide**. This edition contains hidden names, role metadata, source descriptions and dependency evidence. Use **Screened DAX**, **Screened Power Query**, **Role restrictions** and **Screened row predicates** independently where available. Membership is excluded. Disable any text the recipients should not see. Choose **Include practice review** to add results from the selected profile. Check custom rule text and finding details before handing over a technical edition.
+Choose **Private technical guide**. This edition contains hidden names, role metadata, source descriptions and dependency evidence. Use **Screened DAX**, **Screened Power Query**, **Role restrictions** and **Screened row predicates** independently where available. Membership is excluded. Disable any text the recipients should not see. Choose **Include practice review** to add results from the selected profile. Check custom rule text and finding details before handing over a technical edition. Set **Report folder name (optional)** before generating to choose the local folder name. **Approved guide notes** adds reviewed wizard content independently of the code options.
 
 Keep technical guides in a separate, access-controlled directory. These guides do not qualify for GitHub deployment. If you cancel or the source changes, refresh and review the new capture. Previously completed releases remain intact.
 
@@ -721,20 +776,22 @@ Keep the matching **d2docs.exe** next to the desktop executable for installation
 
 ## Optional setup and rollback
 
-**Install-1.0.1.exe** includes the desktop app, command line, offline manual, example guide and notices. Save setup outside the application folder. Use Windows x64 with .NET Framework 4.8. The app includes its own runtime. If you have a portable ZIP, extract it into a fresh folder.
+**Install-1.1.0.exe** includes the desktop app, command line, offline manual, example guide and notices. Save setup outside the application folder. Use Windows x64 with .NET Framework 4.8. The app includes its own runtime. If you have a portable ZIP, extract it into a fresh folder.
+
+Download **Install-1.1.0.exe** from the Death 2 Documentation release on GitHub. Before running setup, compare its SHA-256 with the value shown on that release.
 
 ### Choose who can use the app
 
 1. Start setup normally. **Just me** is selected by default. It uses **%LOCALAPPDATA%\Programs\Death 2\Documentation\Current** and the **Death 2 Documentation** Start menu shortcut. The personal installation itself needs no administrator approval. The optional Power BI button has a separate administrator review.
 2. For a shared PC, select **All users**. Review **%ProgramFiles%\Death 2\Documentation\Current**. Windows may ask for administrator approval when you install, update, restore or remove. Complete the terms or confirmation in the administrator window. The Start menu shortcut is **Death 2 Documentation (all users)**.
-3. Choose **Install 1.0.1** or **Update to 1.0.1**. After accepting the terms and completing setup, choose **Open app**. If a shortcut could not be created, open **Death 2 Documentation.exe** in the displayed folder.
+3. Choose **Install 1.1.0** or **Update to 1.1.0**. After accepting the terms and completing setup, choose **Open app**. If a shortcut could not be created, open **Death 2 Documentation.exe** in the displayed folder.
 4. Keep setup for maintenance. Choose the original scope to see its active and saved versions. Changing the selection alone leaves the installation alone. A shared installation makes the program available across accounts. Each account retains its own project library, trial or license and settings.
 
 If both copies exist, check the shortcut name. Installers before 1.0.0 created a personal copy. Choose **Just me** to update that copy in place. A second installation in **All users** leaves it intact. Close the app and CLI in every affected session before updating. A canceled Windows prompt makes no changes.
 
 ### Check the installer
 
-The signed installer uses the Death 2 Software self-signed certificate. Windows can show an unknown publisher or an untrusted certificate chain. Compare the file's SHA-256 and the signing certificate's SHA-256 with the release notes. If they differ or a policy blocks setup, stop and ask your administrator. No change to Windows trust settings is required by the app. The signature covers the installer. The separate portable executables are unsigned.
+The Death 2 Software self-signed certificate covers **Install-1.1.0.exe**. Windows can show an unknown publisher or an untrusted certificate chain. Compare the signing certificate’s SHA-256 with the release notes. If either hash differs or a policy blocks setup, stop and ask your administrator. The app requires no change to Windows trust settings. The individual portable executables are unsigned.
 
 Use **"Death 2 Documentation.exe" --manual** to open help without starting a trial. Use **--license** or **--updates** to open those settings directly. The setup and help windows open on the primary display. You can always open a running Power BI Desktop instance through **Connect**.
 
@@ -825,7 +882,7 @@ Select **Dark mode** or **Light mode** in the sidebar. Your choice is stored sep
 
 ## Troubleshooting
 
-**The app will not start.** Open **Death 2 Documentation.exe** from the product folder or extract the current Windows x64 ZIP into a fresh local folder. Older copies depended on neighboring files. The new executable includes its runtime and needs a writable Windows temporary directory. Allow time for the first launch. If Windows blocks an unsigned evaluation build, follow your organization's software policy. Keep any startup error code for diagnosis.
+**The app will not start.** Open **Death 2 Documentation.exe** from the product folder or extract the current Windows x64 ZIP into a fresh local folder. Older copies depended on neighboring files. The new executable includes its runtime and needs a writable Windows temporary directory. Allow time for the first launch. If Windows blocks the app, follow your organization's software policy. Keep any startup error code for diagnosis.
 
 **Access denied.** Confirm local authorization and choose a non-linked local working directory. Save output in a different directory from the source. The reader rejects network roots and reparse points.
 

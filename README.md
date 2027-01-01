@@ -2,28 +2,29 @@
 
 Build a searchable data dictionary and a guide to the reports that use it. Trace a measure back to its inputs, see where each field appears and approve glossary definitions before sharing them with business readers.
 
-**[Download Death 2 Documentation 1.0.1 for Windows x64](https://github.com/gdeckler/Death2Documentation/releases/download/v1.0.1/Install-1.0.1.exe)** · [Release notes and SHA-256](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.0.1) · [User Manual](USER-MANUAL.md) · [Installation](#install-for-yourself-or-everyone)
+**[Download Death 2 Documentation 1.1.0 for Windows x64](https://github.com/gdeckler/Death2Documentation/releases/download/v1.1.0/Install-1.1.0.exe)** · [Release notes and SHA-256](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.1.0) · [User Manual](USER-MANUAL.md) · [Installation](#install-for-yourself-or-everyone)
 
 > The installer carries the Death 2 Software self-signed certificate also used for Death 2 Measures and Death 2 Tabular 3. Windows may show an unknown publisher. Compare the file hash and publisher certificate fingerprint with the release notes. Follow your organization's software policy.
 
 ## Try it in 30 seconds
 
-1. Open **Death 2 Documentation**. The built-in **Retail** sample works offline.
-2. Choose **Field use**, select **East** and open **Usage paths**. Choose **Via report measure** and search for **Freight**.
-3. Follow **East margin → Margin → Shipping → Freight**. Switch to **West**. The same calculation name appears there, but it has different inputs.
+1. Open **Death 2 Documentation** with the built-in **Retail** sample. Press **Ctrl+J** and choose **Executive summary**.
+2. Choose **Use outline**. Edit the text and choose **Approve text**. This example works offline without an AI model.
+3. Choose **Generate guide → Private technical guide → Approved guide notes**. In **Output**, enter **Retail First Review** for the report folder name.
+4. Choose **Generate locally** and confirm. Choose **Open guide** and read your summary in **Overview** or **Guide notes**.
 
-To try the new relationship diagram, choose **Generate guide → Review relationships**. Review the link between Region and Orders, choose **Select matching**, then **Generate locally**. Confirm and choose **Open guide → Relationships**. Press **F1** to keep the offline manual open while you work.
+Press **F1** to keep the offline manual open while you work.
 
-## What's new in 1.0.1
+## What's new in 1.1.0
 
-- [Open a report from the Power BI ribbon](USER-MANUAL.md#add-the-power-bi-external-tools-button). Setup registers Death 2 Documentation in External Tools for shared or personal installations.
-- [Review relationships](USER-MANUAL.md#review-relationships-before-generating) before generating a business guide. Approve table connections without exposing hidden key columns.
-- [Explore dependencies](USER-MANUAL.md#read-the-offline-guide) starting with the full selection. Use **Fit** for the overview, **Reset** to clear filters and **Draw all links** to expand a large preview.
-- [Choose when to update](USER-MANUAL.md#check-for-software-updates). Starting with 1.0.1, download a verified installer and decide at exit whether to open setup.
+- [AI documentation wizard](USER-MANUAL.md#ai-documentation-wizard) lets you draft definitions in batches, explain DAX in business terms and summarize a model, a report or a revision. Review practice advice and check documentation quality.
+- [Review the evidence](USER-MANUAL.md#choose-the-evidence) for each suggestion. Start with a local outline, supply text manually or choose a model. You decide what to send and what to approve.
+- [Choose which notes to include](USER-MANUAL.md#include-approved-notes) when generating a guide. Review business-facing text separately before sharing.
+- [Name the report folder](USER-MANUAL.md#name-the-report-folder) or leave the field blank for a dated name. An existing folder is protected from overwriting.
 
 ## Install for yourself or everyone
 
-Save **Install-1.0.1.exe** outside the application folder. Start setup normally on Windows x64 with .NET Framework 4.8. The desktop app and CLI include their runtimes.
+Save **Install-1.1.0.exe** outside the application folder. Start setup normally on Windows x64 with .NET Framework 4.8. The desktop app and CLI include their runtimes.
 
 | Choose | Who can run the installed copy | Where to find it in Start |
 |---|---|---|
@@ -56,4 +57,4 @@ Review **Coverage** first. A missing reference can reflect incomplete metadata. 
 
 Microsoft connections require your existing access. Embedded sign-in depends on Microsoft Edge WebView2. PDF export uses a supported local browser. AI drafts start off and require a separate review before each handoff. Provider terms and fees may apply.
 
-Use **F1 → Updates → Check for updates** to check this repository on demand. From 1.0.0, save the installer, close the app and run setup using your existing installation scope. GitHub's automatically generated source archives contain the public documentation. Use the signed installer under **Assets** to run the application.
+Use **F1 → Updates → Check for updates** to check this repository on demand. In 1.0.1, choose **Download and install on exit**, then **Yes** at exit to review setup. In 1.0.0, save the installer and close the app before running it. Keep your existing installation scope. GitHub's automatically generated source archives contain the public documentation. Use the signed installer under **Assets** to run the application.
