@@ -1,8 +1,8 @@
 # Death 2 Documentation User Manual
 
-**Windows x64 · 1.3.0** · [Download the signed installer](https://github.com/gdeckler/Death2Documentation/releases/download/v1.3.0/Install-1.3.0.exe) · [Setup and rollback](#optional-setup-and-rollback) · [Release notes](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.3.0)
+**Windows x64 · 1.4.0** · [Download the signed installer](https://github.com/gdeckler/Death2Documentation/releases/download/v1.4.0/Install-1.4.0.exe) · [Setup and rollback](#optional-setup-and-rollback) · [Release notes](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.4.0)
 
-Press **F1** to search these chapters offline. You can keep the manual open while using the application. With Retail open, try **Ctrl+J** to [write an executive summary offline](#try-it-in-30-seconds) and [choose your own report folder name](#name-the-report-folder).
+Press **F1** to search these chapters offline. You can keep the manual open while using the application. In **Samples → Retail**, [follow a field](#field-lineage) or [trace a filter between tables](#trace-a-filter-between-tables). Try **Ctrl+J** to [write an executive summary offline](#try-it-in-30-seconds) and [choose your own report folder name](#name-the-report-folder).
 
 | Get started and explore | Author and publish | Install and manage |
 |---|---|---|
@@ -27,11 +27,13 @@ For installation, search for **Choose who can use the app**. The examples under 
 
 The app looks for an existing Death 2 perpetual license before starting its own 60-day trial. Choose the shield in the lower-right corner to check your status. Press **F1 → Updates** for a manual release check.
 
-In **1.3.0**, open **Schedules** with **Ctrl+T**. Choose **Try offline sample** for a local demonstration or **Check my access** to find your reports. Use **Check app access** to verify the Entra application separately before saving. **History → Details** shows the report counts for each workspace and the result of any GitHub comparison. See **Scheduled workspace documentation**.
+In **1.4.0**, try **Samples → Retail → Field use**. Find **Margin** in **Orders** and choose **Field lineage** beside it. Follow **Revenue** to inspect its inputs. Use **Alt+Left** to return. The private technical HTML guide includes the same investigation under **Field lineage**. Open **Retail guide.html** beside the desktop app for an offline example with synthetic data. In your own projects, use a business guide for approved reader content.
 
-To compare a report with another inventory, open the saved PBIT and choose **Reports > Compare CSV**. You can review nine sheets, including **Related fields**, **Model fields**, **Unused candidates** and **Query use**. Search this manual for **Compare a report with a CSV**.
+Open **Schedules** with **Ctrl+T**. Choose **Try offline sample** for a local demonstration or **Check my access** to find your reports. Use **Check app access** to verify the Entra application separately before saving. **History → Details** shows the report counts for each workspace and the result of any GitHub comparison. See **Scheduled workspace documentation**.
 
-To see which fields can be hidden, try **Samples → Atlas → Practices → Documenter Compatibility**. Check **DC02** for **Reconciliation adjustment**. **Show hidden and excluded** explains why other fields stay in place. Open **Compare practices** to compare a list or inspect another template. Search for **Read the compatibility checks**.
+To compare a report with another inventory, open the saved PBIT and choose **Reports > Compare CSV**. You can review twelve sheets, including **Field lineage**, **Field links**, **File information** and **Query use**. Search this manual for **Compare a report with a CSV**.
+
+To see which fields merit review, try **Samples → Atlas → Practices → Documenter Compatibility**. Check **DC02** for **Reconciliation adjustment**. **Show hidden and excluded** explains why other fields stay in place. Open **Compare practices** to compare a list or inspect another template. Search for **Read the compatibility checks**.
 
 To check every layout on a shared model, choose **Samples → Linked reports → Field use → Compare reports → Report coverage**. Choose **1** for **StudioPPU / Route 15** under **Only here**. It leads to **Reconciliation adjustment** in one visual. Atlas on its own had no placement for that column. The shared review protects it. Choose **Samples → Route capacity** to compare two datasets in a paginated report without connecting to a server.
 
@@ -134,6 +136,8 @@ When you select **Measures** or **Columns** under **Field type**, the chart rank
 
 Choose **Visual fields CSV** in the desktop app or a private technical guide for one row per selected visual and resolved field. It keeps every field on a matching visual. **Visual Name** is the screened source identifier when available. **Title** is the display label. A hierarchy includes its level, and multiple uses of the same field share a row. **No resolved field** can mean a decorative visual or an unresolved binding. Check **Coverage → Binding review** before drawing conclusions.
 
+When a page, type, field kind, mobile or text filter is active, **All pages CSV** exports the full set of placements for the selected report or reports. It retains **All references** or **Related fields**. Your other filters stay on the screen. This works in the desktop workspace and technical HTML guide. Use **Visual fields CSV** to export only the filtered result. Both choices preserve a placement with no resolved fields.
+
 When the report uses a field only to sort a visual, **Field references** offers two choices. **All references** includes those fields. **Related fields** omits just the sort-only pairs. It keeps fields with any other role, including filters and tooltips, and retains placements with no fields. Selecting **Measures** keeps all the fields of each matching visual. A sort-only measure can therefore change both the placement count and the number of rows exported. The technical guide adds **tables/related-fields.csv** when the views differ and CSV is selected.
 
 The **Visual fields CSV** button uses different filenames for each selection. Save **Visual fields.csv** for all references and **Related fields.csv** for the narrower view. Keep both when comparing results. A caption can have the same text as a field without referring to it. Review the table name and the evidence column before counting a match.
@@ -154,6 +158,14 @@ Open a local PBIT with one report. Choose **Reports > Compare CSV** or **Coverag
 4. Choose **Differences** for changed cells or rows found on only one side. Check **Unknown or ambiguous** for missing evidence, repeated identifiers or withheld values. **Equal** concerns compared properties only. **Save results** includes all observations, even when the screen is filtered. A fresh comparison starts when you reopen the dialog.
 
 Choose the sheet that matches the question. **Visual fields** and **Related fields** compare placement and field pairs. **Page totals** compares counts by page. **Model fields** compares model columns, calculated columns and measures by table, name and kind. It separates related placements from all placements. **Unused candidates** applies the same model scope to the review list. Both model sheets exclude private tables and report-local measures. Review those separately in **Table details** and **Report measures**.
+
+**File information** adds Connection Mode, read mode, compatibility and container version to the dated properties. For a one-row observation use the headers **Property,Value** and enter **Connection Mode,Data Import** only when shown. Choose **Listed rows only** for a partial observation. The **Source dates** sheet keeps its original columns.
+
+**Field lineage** checks model fields by **Table**, **Field** and **Kind**. Use **Column**, **Calculated column** or **Measure** and at least one count heading from the example. The sheet excludes private tables and report-local measures. A blank, invalid number or missing category stays unknown. Enter zero only when you saw a loaded group with no items. **Field links** checks individual edges by field path, category, related object path and related kind. It compares **Evidence** separately if supplied. You can use **All links CSV** from Field lineage. Repeated identities stay ambiguous. A different target gives a current-only row and a reference-only row, even when the total stays the same.
+
+For **Field lineage**, **Field links**, **File information** and **Source dates**, choose **Listed rows only** when your reference covers only part of a template. Count comparisons include the listed fields. Property comparisons include the listed properties. For links, every current link of each listed field is still checked. Unlisted fields or properties remain outside this comparison. **Save current CSV** always gives the complete sheet for these four choices. **Save results** records the scope and the number of current rows included. **Full template** remains the default.
+
+In the local project open **test-inputs/Practice lab.pbit**. Compare **Field lineage** against **test-inputs/Field review/Partial counts.csv** using **Listed rows only**. Choose **Differences**. The reference has three inputs for Margin, while the model shows two. Now compare **Field links** with **Swapped target.csv** in that folder. Each side has 178 links. Net sales is missing from the reference and Returns takes its place.
 
 **Relationships** compares the two endpoint paths in source order, cardinality, filter direction and active state. **Query use** compares query paths and categories, known functions, steps and consumers. **Custom visuals** checks packages and placements. **Source dates** keeps the file, document, model and processing clocks separate. A sheet with no rows offers no evidence of a match. Save an unaltered copy of each external CSV alongside the original template and record the filters used.
 
@@ -200,6 +212,33 @@ In a private technical review, **Unused candidates** starts with the Death 2 Mea
 When a query cannot be fully traced, the field list and the **Model fields** and **Unused candidates** comparison sheets keep the **Unknown · partial coverage** warning. Omitting Power Query text from a technical guide keeps the warning for known trace gaps. Treat each candidate as a prompt for review. Verify who uses it before hiding or removing the field.
 
 The usual **Field use** CSV keeps its existing columns. With **Unused candidates** selected, the export adds **Unused review** and **Private table**. A technical guide with CSV output includes **tables/unused-fields.csv** for a report with model fields. An empty list contains only the header. When the source declares private tables, **tables/private-tables.csv** lists them separately. The regular **model-tables.csv** keeps its original columns. The full inventory can include private tables. Apply the same visibility scope on both sides before comparing.
+
+### Field lineage
+
+Choose **Field lineage** beside a column or measure in **Field use** or **Dictionary**. You can also reach it from the dictionary’s **Lineage** view. A technical HTML guide offers **Field lineage** in its sidebar. Every card looks across the reports in the current capture. A report filter from **Field use** cannot remove evidence from a second report here.
+
+1. Try **Samples → Retail**. Choose **Field use**, find **Margin** under **Orders** and open **Field lineage**. Look for two related visuals and one **Visual sort only** entry. **Field use** counts all three placements.
+2. Choose **Depends on fields or tables**. This limits the list to fields with those inputs and puts that section first. **Follow** opens another field’s card. Select an object name for its dictionary or report detail. Use **Alt+Left** in the desktop app or the guide's **Back** control to return.
+3. Use **Trace inputs** to follow dependencies through successive calculations. **Trace impact** looks in the opposite direction. Open **Usage paths** for the sequence from a consumer to its source. A field parameter can select several targets. A possible selection cannot confirm which one was active.
+4. Choose **Other use only** to see fields with another consumer but no related visual. Try **No linked layout** on a model opened by itself. With **Show empty**, an empty report category says **Not captured** when a report is missing. **Review candidates** is a starting point. Check partial coverage and other workspaces before acting.
+
+The first nine groups count the fields or tables that consume the selected field, its inputs, relationship endpoints, role predicates, fields it sorts, its own sort key, filters, bookmarks and related visuals. One object is counted once in a group. A visual and its filters can contribute to different groups. A sort-only reference appears separately.
+
+**Other inputs** and **Other consumers** retain evidence such as an unqualified column reference, a calculated table output or a field parameter definition. **Related grouping keys** and **Used for grouping** track possible grouping through a relationship. **Object restrictions** separates object security from row filters. **Other report uses** retains remaining report links. Open a graph to see the underlying objects. Omitting DAX from a technical guide keeps calculated column labels without including the formula.
+
+**Export counts** includes all matching fields across pages. **Export links** includes every category for the selected field. **All links CSV** ignores field filters and exports the complete list. A technical guide built with CSV output includes **tables/field-lineage.csv** and **tables/field-links.csv**. Business guides omit these sheets and the card data. A zero means no such link was observed. An empty report-use cell means no linked layout was available. Treat both exports as private metadata.
+
+### Start from a visual or table
+
+In **Reports → Visuals**, choose **Lineage** on a row. In **Coverage → Table details**, choose **Lineage** beside a table. In a technical HTML guide, the row links are **Visual lineage** and **Table lineage**. You can also open these views from the object in **Dictionary** or from a field card that links to the object.
+
+- For a visual, use **Reference at origin** to select **Related fields**, **Visual sort only** or a recorded role such as **Display**, **Tooltip** or **Visual filter**. **Sort** includes every field used for sorting, even if it is also displayed. **Visual sort only** isolates fields with no other role on that visual. One field can have several roles.
+- For a table, select **Table columns** or **Table measures** to see the fields it owns. A calculated table may also list inputs from elsewhere. A table reference and table membership are different. **All references** includes both.
+- Try **Samples → Retail → Coverage → Table details → Orders → Lineage**. Select **Table measures**, find **Margin**, and open its card. The list is limited to that table. The card includes uses across all captured reports. A matching name in a different table never merges the two objects.
+
+**Export scope** writes one row per matching field with the origin ID, field ID and all recorded roles. **Export counts** uses the same filtered fields. **All links CSV** still covers the entire capture. **Reset** clears the filters while retaining the visual or table. **Leave scope** returns to all fields and keeps the current field selected where possible. Use **Alt+Left** or the guide’s **Back** control to restore a scoped search.
+
+These lists contain resolved columns and measures. A visual with only hierarchy references, an unavailable model or no bindings can have an empty list. Use the original visual, **Reports** and **Coverage** to investigate. A blank list alone cannot show that an object is safe to remove.
 
 ### Follow indirect usage
 
@@ -250,9 +289,23 @@ Choose **Relationships** for the endpoints, cardinality, active state and filter
 
 Choose **Dependencies** or **Trace dependencies** on an object. Add one or more objects with **Focus**. Follow **Inputs** to providers or **Impact** to consumers. Pick a depth and filter by report or type of link. A group of mutually dependent objects is marked as a cycle. The desktop workspace draws up to 200 objects. The paged edge list and CSV contain the full selected result within the chosen depth. For the generated HTML diagram, see **Read the offline guide**.
 
+In a technical view, choose **Link kind → Field formulas** to follow confirmed formula references between measures and columns. Try **Field lineage → Trace inputs** on Margin. Switch between **Direct** and **Transitive**, then **Inputs** and **Impact**. **Export CSV** saves the selected edges. Return to **All links** before making a visibility decision. Contextual reads, calculated table outputs, grouping keys, layout, security and other uses can be outside the field-only trace.
+
 Drag the diagram background to pan. Use **+**, **−** or Ctrl and the mouse wheel to zoom. **Fit** centers the drawing. **Reset** restores the initial scope.
 
 An arrow shows filter propagation. A two-headed arrow indicates both directions. A question mark means the direction was indeterminate. An inactive relationship is still a model relationship.
+
+### Trace a filter between tables
+
+Choose **Relationships → Filter paths** in the app or a private technical HTML guide. The diagram lets you explore neighbors on either side of a table. Filter paths follows each relationship’s recorded direction within one model.
+
+1. Choose **Start table** and **End table**. To try the example in the project, open **test-inputs/Harbor network.bim** and select **Regions** and **Loads**. The active path goes through **Ports** and **Sailings** using **Origin key**.
+2. Choose **Reverse**. Filters from Loads cannot travel back to Regions through those one-way links. Choose **Reverse** again, then **Include inactive**. Select **Path 2** and find **Arrival key**. This path uses an inactive relationship and needs different model behavior to propagate.
+3. Select a key to open its dictionary entry. **Back** restores your tables and selected path. **Export paths** writes one row per step for all returned paths, six rows in this example. **Back to diagram** returns to the table view.
+
+A path never revisits a table. Bidirectional relationships can be followed in either direction. Reversing a link also reverses the cardinality shown in the step. The security direction is displayed separately. These paths do not simulate DAX overrides, row-level security or effective access.
+
+The app excludes automatic and unknown directions. The summary counts exclusions for the selected model. A partial search stops at 200 paths, 128 steps or 250,000 examined links. Check the warning and **Coverage** before ruling out a path. A business guide offers only the approved relationship diagram.
 
 > Retail links Region and Orders through a hidden key. In a business guide, choose **Generate guide → Review relationships** and approve the **tables only** row to draw the connection. The key columns stay private. A technical guide can show the full relationship, including the keys.
 
@@ -356,6 +409,8 @@ Open **Coverage > Source info**. Check the read mode first. A running model with
 **Container version** is the numeric format marker in an opened PBIX or PBIT. The Atlas demonstration template uses **1.28** and the tabular compatibility level is **1600**. A missing or unreadable marker stays unknown. Neither number identifies the original authoring application. File timestamps can change when a file is copied.
 
 **Entry file** shows dates on this disk for the chosen file or saved project entry. Copying the file may change them. **Model history** shows the selected database's creation, schema update and last processing dates when available. These dates cannot establish whether every data source is current. **Unknown** means the source supplied no usable value. An unmarked time zone stays unknown.
+
+**Connection mode** in Info summarizes the storage observed for a single model. **Data Import** means all known storage in the reviewed model is Import. Mixed supported modes show **Composite**. Missing storage, an unresolved default or multiple models leave the summary **Unknown**. See the table inventory for individual modes. **Read mode** describes how the application opened the source.
 
 **Document modified** comes from saved package metadata or the modified property in the document itself. **Modification source** names the property. **Compare CSV > Source dates** lists the original fields for the authoring build and document dates. A conflict stays unknown. Processing, partition refresh, document changes and disk times can all differ.
 
@@ -557,7 +612,7 @@ Open a model or a saved report layout. In **Practices**, choose **Measures revie
 
 ### Read the compatibility checks
 
-Choose **Practices → Documenter Compatibility**. In 1.3.0, **All models and reports** opens with the four check families together. A check can appear once for each model or report. Select a name to focus on one. The totals at the top use the selected scope. **Action needed** shows checks with findings. **No findings** includes limited checks where nothing was confirmed. A check can have both findings and limited coverage.
+Choose **Practices → Documenter Compatibility**. **All models and reports** opens with the four check families together. A check can appear once for each model or report. Select a name to focus on one. The totals at the top use the selected scope. **Action needed** shows checks with findings. **No findings** includes limited checks where nothing was confirmed. A check can have both findings and limited coverage.
 
 - **DC01 · Auto date/time** looks for generated calendar markers or a recognized generated calculated calendar. Inspect the date hierarchies before changing Auto date/time in Desktop. A clear result cannot establish the original Desktop preference.
 - **DC02 · Unused fields** counts visible model columns and measures without an observed consumer. The review checks the linked layouts together, including hidden pages, filters, model calculations, relationships, sort keys and security. A field used by another captured report stays protected. Report-local calculations belong to their report.
@@ -572,18 +627,24 @@ Try **Samples → Atlas → Practices → Documenter Compatibility**. Expand **D
 
 In the source project, open **test-inputs\Practice lab.pbit** for a positive example of each check. The metadata fixture includes one generated calendar, two visible field candidates, one visible table candidate and two unplaced packages. The two candidate downloads contain three fields and two tables when hidden items are included. Use this synthetic fixture in Death 2 Documentation. For a Desktop-authored file follow the procedure below.
 
-Older technical guides can show visual-only results under the same DC codes. Rerun the review on the original source in 1.3.0 before comparing counts. **Field use → No visual found** still answers the direct-placement question.
+Older technical guides can show visual-only results under the same DC codes. Rerun the review on the original source in 1.4.0 before comparing counts. **Field use → No visual found** still answers the direct-placement question.
 
 ### Compare a reference list or a PBIT copy
 
 With a local PBIT open, choose **Practices → Documenter Compatibility → Compare practices**. This reads the whole template, independently of the current rule filters. Files stay local. Both protected and unprotected templates can be compared when the reader can access the model and report.
 
 1. Choose **Unused fields CSV** or **Unused tables CSV**. **Save current CSV** adds a fingerprint to each data row. When there are no candidates, the export contains only headers. An empty reference cannot confirm a match or identify the source. Choose **Open reference** to load a UTF-8 comma-separated file. Fields match on **Table** and **Field**. Tables match on **Table**. Names must match exactly. A reference containing only the names can confirm presence. Missing properties stay unknown.
-2. Compare **Kind**, **Visibility**, **Hidden** and **Next step** where available. **Kind** distinguishes measures, columns and calculated columns without exposing the formula. **Hidden** is the object's own flag. A reference without a fingerprint cannot prove its source. A conflicting fingerprint stops the comparison. A duplicate identity stays ambiguous. Choose **Save results** to keep the full comparison.
-3. For a before-and-after check, open the original PBIT first. Choose **PBIT visibility → Open reference** and select the other PBIT. Each model table, column and measure is matched by table, kind and name. **Current** is the original. **Reference** is the copy. Look for changes to **Hidden**, the effective **Field list**, and flags changed outside the original candidate list. Changed object names appear on one side only.
-4. This checks visibility. It cannot prove who made the file, or that values, DAX, security and relationships stayed the same. Review those separately before distribution.
+2. Compare **Kind**, **Visibility**, **Hidden** and **Next step** where available. **Kind** distinguishes measures, columns and calculated columns without exposing the formula. **Hidden** is the object's own flag. A reference without a fingerprint cannot prove its source. A conflicting fingerprint stops the comparison. A duplicate identity stays ambiguous. Choose **Save results** to keep the full comparison. Choose **Check before hiding** to see extra reference rows. A **Keep** label lists the local evidence, including relationships, measures, report filters and object security. Search **Find** for a reason. **No exact model match** means the name was absent locally. Check the version and spelling. Duplicate names remain ambiguous. A reference CSV never selects objects to hide.
+3. For a before-and-after check, open the original PBIT first. Choose **PBIT visibility → Open reference** and select the other PBIT. Each model table, column and measure is matched by table, kind and name. **Current** is the original. **Reference** is the copy. Look for changes to **Hidden**, the effective **Field list**, and flags changed outside the original candidate list. Changed object names appear on one side only. Use **Check before hiding** to see protected fields hidden by their parent table as well as direct changes. The review reason describes how the original is used.
+4. After the comparison, switch **Visibility** to **Template contents**. Choose **Differences**. The extra checks cover expressions, saved Power Query definitions, role definitions, relationship settings, report placements, fields, filters and more. Equal counts can contain changed definitions. A reference can change the logic while leaving every hidden flag alone. **Save results** includes all three views and omits raw expressions and role names.
+5. Select **Object changes** to find individual differences. For example, look for a changed measure definition, a Power Query partition, the direction on a relationship or a card that moved. A definition can read **Captured** on both sides when the saved text differs. Repeated objects without a unique match stay ambiguous. A visual needs a unique page name and saved visual ID. When a field changes, compare the resolved field paths under the counts. Each side shows up to four paths. Search for a visual ID or one of these names. Missing identifiers, a failed binding on that visual or an unconfirmed omission stay uncertain. A changed file can contain properties beyond these details. The visual detail limit is 20,000 placements per template or 80,000 compared property changes. Check **Template contents** even when this view has no rows.
+6. **Model schema** compares the saved schema after removing Boolean **isHidden** flags on model tables, columns and measures only. JSON property order is ignored. Array order and other saved metadata can cause differences. **Report layout** compares the saved layout or report definition JSON files byte for byte, so a formatting change can also show up. **Pending queries** checks the separate unapplied changes part. An unavailable or oversized part stays unknown. The extra comparison limits are 16 MiB each for the schema and pending queries, 128 MiB for layout files and 512 MiB per package. Structure counts cover captured metadata only. Check **Coverage**, refresh with trusted inputs and test the results in Desktop before distribution. The checks cannot establish effective permissions or prove who produced a file.
 
-In the full local project, open **test-inputs\Practice lab.pbit** and compare with **examples\v130-practices\Practices\Copies\Reviewed lab.pbit**. With **Reconciliation adjustment** and **Renewal assumptions** hidden in the copy, expect two flag changes and three field list changes. **Annual uplift** inherits the third change.
+In the full local project, open **test-inputs\Practice lab.pbit** and compare with **examples\v140\Practice review\Visibility only.pbit**. With **Reconciliation adjustment** and **Renewal assumptions** hidden in the copy, expect two flag changes and three field list changes. **Annual uplift** inherits the third change.
+
+For a counterexample compare the original with **test-inputs/Field review/Definitions changed.pbit**. Expect zero flag changes and five content differences, including the overall model schema. **Filters added.pbit** changes the report filters and layout. To try **Check before hiding** on a list, use **Check these fields.csv** from the same folder and search for **Object security**. The field **Review code** stays protected.
+
+Try **test-inputs/Field review/One card moved.pbit**. In **Object changes** search for **object001**. Its X coordinate changed from 0 to 97. It now references **Margin** in place of **Net sales**, even though the field count stays at one. With **Sales hidden.pbit**, switch to **Visibility → Check before hiding** to find protected fields that inherit the hidden table.
 
 Open **Before\index.html** and **After\index.html** under **examples\v130-practices\Practices**. In each technical guide choose **Measures review**. Compare the action counts and the two candidate downloads. Already-hidden objects still appear in the downloads. The **Visibility review CSV** also explains exclusions. The **Before review** and **After review** folders contain the separate handoffs, including **Compatibility.json** version 2.
 
@@ -901,8 +962,8 @@ For a live job, omit **--offline** and replace every example ID, repository and 
 
 The optional **requiredReports** field is an array. Each report workspace must appear exactly once with its **workspace** ID and a nonempty **reports** array of distinct IDs. The on-demand example in **test-inputs/Automation/required-reports.json** uses synthetic IDs. For a job without a verified inventory, omit the field.
 
-```powershell
-"schedule": { "frequency": "weekly", "time": "06:30", "day": "Thursday" }
+```json
+{ "schedule": { "frequency": "weekly", "time": "06:30", "day": "Thursday" } }
 ```
 
 For other schedules use **daily** or **weekdays** without **day**. A saved schedule registers a task right away. A custom **D2DOCS_STATE_DIR** requires an external runner because a Windows trigger may inherit a different profile.
@@ -1074,22 +1135,22 @@ Keep the matching **d2docs.exe** next to the desktop executable for installation
 
 ## Optional setup and rollback
 
-The **1.3.0** setup file (**Install-1.3.0.exe**) includes the desktop app, command line, offline manual, example guide and notices. Save setup outside the application folder. Use Windows x64 with .NET Framework 4.8. The app includes its own runtime. If you have a portable ZIP, extract it into a fresh folder.
+The **1.4.0** setup file (**Install-1.4.0.exe**) includes the desktop app, command line, offline manual, example guide and notices. Save setup outside the application folder. Use Windows x64 with .NET Framework 4.8. The app includes its own runtime. If you have a portable ZIP, extract it into a fresh folder.
 
-Download **Install-1.3.0.exe** from the [1.3.0 release on GitHub](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.3.0). Compare its SHA-256 and the signing certificate fingerprint with the release notes before running setup.
+Download **Install-1.4.0.exe** from the [1.4.0 release on GitHub](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.4.0). Compare its SHA-256 and the signing certificate fingerprint with the release notes before running setup.
 
 ### Choose who can use the app
 
 1. Start setup normally. **Just me** is selected by default. It uses **%LOCALAPPDATA%\Programs\Death 2\Documentation\Current** and the **Death 2 Documentation** Start menu shortcut. The personal installation itself needs no administrator approval. The optional Power BI button has a separate administrator review.
 2. For a shared PC, select **All users**. Review **%ProgramFiles%\Death 2\Documentation\Current**. Windows may ask for administrator approval when you install, update, restore or remove. Complete the terms or confirmation in the administrator window. The Start menu shortcut is **Death 2 Documentation (all users)**.
-3. Choose **Install 1.3.0** or **Update to 1.3.0**. After accepting the terms and completing setup, choose **Open app**. If a shortcut could not be created, open **Death 2 Documentation.exe** in the displayed folder.
+3. Choose **Install 1.4.0** or **Update to 1.4.0**. After accepting the terms and completing setup, choose **Open app**. If a shortcut could not be created, open **Death 2 Documentation.exe** in the displayed folder.
 4. Keep setup for maintenance. Choose the original scope to see its active and saved versions. Changing the selection alone leaves the installation alone. A shared installation makes the program available across accounts. Each account retains its own project library, trial or license and settings.
 
 If both copies exist, check the shortcut name. Installers before 1.0.0 created a personal copy. Choose **Just me** to update that copy in place. A second installation in **All users** leaves it intact. Close the app and CLI in every affected session before updating. A canceled Windows prompt makes no changes.
 
 ### Check the installer
 
-The Death 2 Software self-signed certificate covers **Install-1.3.0.exe**. Windows can show an unknown publisher or an untrusted certificate chain. In PowerShell, open the folder containing setup. Run **Get-FileHash .\Install-1.3.0.exe -Algorithm SHA256** for the file hash and **(Get-AuthenticodeSignature .\Install-1.3.0.exe).SignerCertificate.GetCertHashString("SHA256")** for the certificate fingerprint. If either value differs from the release notes or a policy blocks setup, stop and ask your administrator. The app requires no change to Windows trust settings. The individual desktop and command-line executables are unsigned.
+The Death 2 Software self-signed certificate covers **Install-1.4.0.exe**. Windows can show an unknown publisher or an untrusted certificate chain. In PowerShell, open the folder containing setup. Run **Get-FileHash .\Install-1.4.0.exe -Algorithm SHA256** for the file hash and **(Get-AuthenticodeSignature .\Install-1.4.0.exe).SignerCertificate.GetCertHashString("SHA256")** for the certificate fingerprint. If either value differs from the release notes or a policy blocks setup, stop and ask your administrator. The app requires no change to Windows trust settings. The individual desktop and command-line executables are unsigned.
 
 Use **"Death 2 Documentation.exe" --manual** to open help without starting a trial. Use **--license** or **--updates** to open those settings directly. The setup and help windows open on the primary display. You can always open a running Power BI Desktop instance through **Connect**.
 

@@ -2,21 +2,26 @@
 
 Build a searchable data dictionary and a guide to the reports that use it. Trace a measure back to its inputs, see where each field appears and approve glossary definitions before sharing them with business readers.
 
-**[Download Death 2 Documentation 1.3.0 for Windows x64](https://github.com/gdeckler/Death2Documentation/releases/download/v1.3.0/Install-1.3.0.exe)** · [Release notes and SHA-256](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.3.0) · [User Manual](USER-MANUAL.md) · [Installation](#install-for-yourself-or-everyone)
+**[Download Death 2 Documentation 1.4.0 for Windows x64](https://github.com/gdeckler/Death2Documentation/releases/download/v1.4.0/Install-1.4.0.exe)** · [Release notes and SHA-256](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.4.0) · [User Manual](USER-MANUAL.md) · [Installation](#install-for-yourself-or-everyone)
 
 > The installer carries the Death 2 Software self-signed certificate also used for Death 2 Measures and Death 2 Tabular 3. Windows may show an unknown publisher. Compare the file hash and publisher certificate fingerprint with the release notes. Follow your organization's software policy.
 
 ## Try it in 30 seconds
 
-1. Open **Samples → Linked reports → Field use → Compare reports → Report coverage**.
-2. Find **StudioPPU / Route 15** and select the **1** under **Only here**. The field **Reconciliation adjustment** appears in one visual. Follow the field to see where the report uses it.
-3. Choose **Back** to return to the comparison. Press **F1** to keep the searchable manual open while you work. This sample runs locally without an account or AI provider.
+1. Open **Samples → Retail → Field use**. Search for **Margin** and choose **Field lineage** beside the measure in **Orders**.
+2. Look for two related visuals and one visual that uses Margin only for sorting. Choose **Trace inputs** and set **Link kind** to **Field formulas**.
+3. Use **Alt+Left** to go back. To try the same investigation in a browser, open **Retail guide.html** in the program folder and select **Field lineage**. The sample works offline.
 
-## What's new in 1.3.0
+## What's new in 1.4.0
+
+- **[Field lineage](USER-MANUAL.md#field-lineage)** shows where a field comes from and what uses it. Follow calculations in either direction. [Start from a visual or table](USER-MANUAL.md#start-from-a-visual-or-table) to see which fields it uses. These details also appear in private technical HTML guides.
+- Use **[Filter paths](USER-MANUAL.md#trace-a-filter-between-tables)** to follow the recorded relationship directions between two tables. Reverse the route, include inactive relationships for review and export the steps. A path describes the model structure. It cannot establish a user's effective permissions.
+- **[Compare CSV](USER-MANUAL.md#compare-a-report-with-a-csv)** now supports twelve sheets. Compare field counts, individual links and file information, including the recorded connection mode. Use **Listed rows only** with a partial reference on supported sheets. Use **All pages CSV** to export visual placements across the selected reports, even with filters active.
+- **[Compare practices](USER-MANUAL.md#compare-a-reference-list-or-a-pbit-copy)** lets you inspect a second PBIT for changes to visibility, definitions, filters and visual placement. Choose **Check before hiding** to identify fields that have other uses, including fields hidden by their parent table.
+
+## Explore reports and schedule documentation
 
 - **[Scheduled workspace documentation](USER-MANUAL.md#scheduled-workspace-documentation)** can check your sign-in and the application's access separately. Require specific reports and review the result for each workspace in **History → Details**.
-- **[Report comparisons](USER-MANUAL.md#compare-a-report-with-a-csv)** cover nine CSV sheets. Use **Related fields** to exclude references used only for sorting. Compare page totals, model fields and visual placements.
-- **[Best-practice reviews](USER-MANUAL.md#compare-a-reference-list-or-a-pbit-copy)** explain why a field stays visible. Compare an unused-field or unused-table CSV, or open a second PBIT to check visibility changes before sharing a revised template.
 - **[Report coverage](USER-MANUAL.md#compare-reports-on-a-shared-model)** shows how up to 16 selected reports use a shared model. Find fields used by just one report and export the comparison. In [paginated reports](USER-MANUAL.md#inspect-a-paginated-report), check a field in its own dataset.
 - **[Ask Your Model](USER-MANUAL.md#ask-your-model)** and **[Documentation quality assessment](USER-MANUAL.md#documentation-quality-assessment)** let you [review citations and edit AI replies](USER-MANUAL.md#review-an-answer-with-ai). Check changes against the captured evidence or restore the original reply. AI stays off until you choose a provider.
 
@@ -36,7 +41,7 @@ For a live workspace, [connect an application identity](USER-MANUAL.md#connect-a
 
 ## Install for yourself or everyone
 
-Save **Install-1.3.0.exe** outside the application folder. Start setup normally on Windows x64 with .NET Framework 4.8. The desktop app and CLI include their runtimes.
+Save **Install-1.4.0.exe** outside the application folder. Start setup normally on Windows x64 with .NET Framework 4.8. The desktop app and CLI include their runtimes.
 
 | Choose | Who can run the installed copy | Where to find it in Start |
 |---|---|---|
@@ -71,4 +76,4 @@ Review **Coverage** first. A missing reference can reflect incomplete metadata. 
 
 Microsoft connections require your existing access. Embedded sign-in depends on Microsoft Edge WebView2. PDF export uses a supported local browser. AI drafts start off and require a separate review before each handoff. Provider terms and fees may apply.
 
-Use **F1 → Updates → Check for updates** to check this repository on demand. In 1.2.0, 1.1.0 or 1.0.1, choose **Download and install on exit**, then **Yes** at exit to review setup. In 1.0.0, save the installer and close the app before running it. Keep your existing installation scope. GitHub's automatically generated source archives contain the public documentation. Use the signed installer under **Assets** to run the application.
+Use **F1 → Updates → Check for updates** to check this repository on demand. In 1.3.0, 1.2.0, 1.1.0 or 1.0.1, choose **Download and install on exit**, then **Yes** at exit to review setup. In 1.0.0, save the installer and close the app before running it. Keep your existing installation scope. GitHub's automatically generated source archives contain the public documentation. Use the signed installer under **Assets** to run the application.
