@@ -2,26 +2,31 @@
 
 Build a searchable data dictionary and a guide to the reports that use it. Trace a measure back to its inputs, see where each field appears and approve glossary definitions before sharing them with business readers.
 
-**[Download Death 2 Documentation 1.2.0 for Windows x64](https://github.com/gdeckler/Death2Documentation/releases/download/v1.2.0/Install-1.2.0.exe)** · [Release notes and SHA-256](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.2.0) · [User Manual](USER-MANUAL.md) · [Installation](#install-for-yourself-or-everyone)
+**[Download Death 2 Documentation 1.3.0 for Windows x64](https://github.com/gdeckler/Death2Documentation/releases/download/v1.3.0/Install-1.3.0.exe)** · [Release notes and SHA-256](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.3.0) · [User Manual](USER-MANUAL.md) · [Installation](#install-for-yourself-or-everyone)
 
 > The installer carries the Death 2 Software self-signed certificate also used for Death 2 Measures and Death 2 Tabular 3. Windows may show an unknown publisher. Compare the file hash and publisher certificate fingerprint with the release notes. Follow your organization's software policy.
 
 ## Try it in 30 seconds
 
-1. Open **Samples → Retail**. Press **Ctrl+Q**, ask **Where is Revenue used?** and press Enter. Follow a numbered reference to see how Revenue reaches seven visuals across three reports.
-2. Choose **Quality assessment**. Filter to **Missing** and **measure** to see ten measures that need a definition. Select **Review definition** to work on one.
-3. Return to the main window and press **F1** to keep the User Manual open as you work. These examples run locally without an account or AI provider.
+1. Open **Samples → Linked reports → Field use → Compare reports → Report coverage**.
+2. Find **StudioPPU / Route 15** and select the **1** under **Only here**. The field **Reconciliation adjustment** appears in one visual. Follow the field to see where the report uses it.
+3. Choose **Back** to return to the comparison. Press **F1** to keep the searchable manual open while you work. This sample runs locally without an account or AI provider.
 
-## What's new in 1.2.0
+## What's new in 1.3.0
 
-- **[Scheduled workspace documentation](USER-MANUAL.md#scheduled-workspace-documentation)** generates a guide for each supported report and a linked index. Choose Markdown, HTML or both. Save locally or deliver to a private GitHub repository through a dedicated branch or pull request.
-- **[Ask Your Model](USER-MANUAL.md#ask-your-model)** traces definitions, dependencies and report usage in the metadata you opened. It can disambiguate names and show source references. It does not query the underlying rows.
-- **[Documentation quality assessment](USER-MANUAL.md#documentation-quality-assessment)** highlights missing definitions and review priorities. Review a finding, refresh the score and save the assessment as a private HTML or Markdown file.
-- **[Optional AI review](USER-MANUAL.md#review-an-answer-with-ai)** expands a local answer or suggests how to improve a definition. Check the exact prompt before sending it. Scheduled jobs run without AI.
+- **[Scheduled workspace documentation](USER-MANUAL.md#scheduled-workspace-documentation)** can check your sign-in and the application's access separately. Require specific reports and review the result for each workspace in **History → Details**.
+- **[Report comparisons](USER-MANUAL.md#compare-a-report-with-a-csv)** cover nine CSV sheets. Use **Related fields** to exclude references used only for sorting. Compare page totals, model fields and visual placements.
+- **[Best-practice reviews](USER-MANUAL.md#compare-a-reference-list-or-a-pbit-copy)** explain why a field stays visible. Compare an unused-field or unused-table CSV, or open a second PBIT to check visibility changes before sharing a revised template.
+- **[Report coverage](USER-MANUAL.md#compare-reports-on-a-shared-model)** shows how up to 16 selected reports use a shared model. Find fields used by just one report and export the comparison. In [paginated reports](USER-MANUAL.md#inspect-a-paginated-report), check a field in its own dataset.
+- **[Ask Your Model](USER-MANUAL.md#ask-your-model)** and **[Documentation quality assessment](USER-MANUAL.md#documentation-quality-assessment)** let you [review citations and edit AI replies](USER-MANUAL.md#review-an-answer-with-ai). Check changes against the captured evidence or restore the original reply. AI stays off until you choose a provider.
 
 ## Try a job offline
 
-Press **Ctrl+T → Try offline sample**. Keep **On demand**, choose **Review & save → Save job**, then **Run now**. Open the index to see two generated guides. Run the same job again to see two unchanged guides.
+Press **Ctrl+T → Try offline sample**. Keep **On demand**, choose **Review & save → Save job**, then **Run now**. Open the index to see two generated guides. Run the same job again to see two unchanged guides. Open **History → Details** or use the following command from the application folder to inspect the counts for the current job settings.
+
+```powershell
+.\d2docs.exe jobs audit --job "Offline preview"
+```
 
 For a live workspace, [connect an application identity](USER-MANUAL.md#connect-an-application-identity) and [review your destination](USER-MANUAL.md#choose-the-output-and-github-destination). Use **Dry run** to check access before publishing. Daily, weekday and weekly tasks can run with the app closed while the same Windows account is signed in. The installed [command line](USER-MANUAL.md#use-the-cli) can also run a saved job. For example, replace the job name below with yours.
 
@@ -31,7 +36,7 @@ For a live workspace, [connect an application identity](USER-MANUAL.md#connect-a
 
 ## Install for yourself or everyone
 
-Save **Install-1.2.0.exe** outside the application folder. Start setup normally on Windows x64 with .NET Framework 4.8. The desktop app and CLI include their runtimes.
+Save **Install-1.3.0.exe** outside the application folder. Start setup normally on Windows x64 with .NET Framework 4.8. The desktop app and CLI include their runtimes.
 
 | Choose | Who can run the installed copy | Where to find it in Start |
 |---|---|---|
@@ -66,4 +71,4 @@ Review **Coverage** first. A missing reference can reflect incomplete metadata. 
 
 Microsoft connections require your existing access. Embedded sign-in depends on Microsoft Edge WebView2. PDF export uses a supported local browser. AI drafts start off and require a separate review before each handoff. Provider terms and fees may apply.
 
-Use **F1 → Updates → Check for updates** to check this repository on demand. In 1.1.0 or 1.0.1, choose **Download and install on exit**, then **Yes** at exit to review setup. In 1.0.0, save the installer and close the app before running it. Keep your existing installation scope. GitHub's automatically generated source archives contain the public documentation. Use the signed installer under **Assets** to run the application.
+Use **F1 → Updates → Check for updates** to check this repository on demand. In 1.2.0, 1.1.0 or 1.0.1, choose **Download and install on exit**, then **Yes** at exit to review setup. In 1.0.0, save the installer and close the app before running it. Keep your existing installation scope. GitHub's automatically generated source archives contain the public documentation. Use the signed installer under **Assets** to run the application.

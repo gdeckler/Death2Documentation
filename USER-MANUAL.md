@@ -1,6 +1,6 @@
 # Death 2 Documentation User Manual
 
-**Windows x64 · 1.2.0** · [Download the signed installer](https://github.com/gdeckler/Death2Documentation/releases/download/v1.2.0/Install-1.2.0.exe) · [Setup and rollback](#optional-setup-and-rollback) · [Release notes](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.2.0)
+**Windows x64 · 1.3.0** · [Download the signed installer](https://github.com/gdeckler/Death2Documentation/releases/download/v1.3.0/Install-1.3.0.exe) · [Setup and rollback](#optional-setup-and-rollback) · [Release notes](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.3.0)
 
 Press **F1** to search these chapters offline. You can keep the manual open while using the application. With Retail open, try **Ctrl+J** to [write an executive summary offline](#try-it-in-30-seconds) and [choose your own report folder name](#name-the-report-folder).
 
@@ -27,7 +27,13 @@ For installation, search for **Choose who can use the app**. The examples under 
 
 The app looks for an existing Death 2 perpetual license before starting its own 60-day trial. Choose the shield in the lower-right corner to check your status. Press **F1 → Updates** for a manual release check.
 
-In **1.2.0**, press **Ctrl+T** or choose **Schedules → Try offline sample**. See **Scheduled workspace documentation** to run workspace jobs and publish to GitHub with an application identity.
+In **1.3.0**, open **Schedules** with **Ctrl+T**. Choose **Try offline sample** for a local demonstration or **Check my access** to find your reports. Use **Check app access** to verify the Entra application separately before saving. **History → Details** shows the report counts for each workspace and the result of any GitHub comparison. See **Scheduled workspace documentation**.
+
+To compare a report with another inventory, open the saved PBIT and choose **Reports > Compare CSV**. You can review nine sheets, including **Related fields**, **Model fields**, **Unused candidates** and **Query use**. Search this manual for **Compare a report with a CSV**.
+
+To see which fields can be hidden, try **Samples → Atlas → Practices → Documenter Compatibility**. Check **DC02** for **Reconciliation adjustment**. **Show hidden and excluded** explains why other fields stay in place. Open **Compare practices** to compare a list or inspect another template. Search for **Read the compatibility checks**.
+
+To check every layout on a shared model, choose **Samples → Linked reports → Field use → Compare reports → Report coverage**. Choose **1** for **StudioPPU / Route 15** under **Only here**. It leads to **Reconciliation adjustment** in one visual. Atlas on its own had no placement for that column. The shared review protects it. Choose **Samples → Route capacity** to compare two datasets in a paginated report without connecting to a server.
 
 For a quick walkthrough, press **Ctrl+J** or search this manual for **AI documentation wizard**. The offline outline example works without a model.
 
@@ -61,7 +67,7 @@ For a list of your work, open **Project library** or press **Ctrl+L**. Recent fi
 
 **M Scripts** becomes **DAX & queries**. **Roles** becomes **Security**. Select **Lineage** on an entry to step through dependencies or choose **Trace dependencies** for the full diagram.
 
-To find unused fields, choose **Field use** and filter by **No visual found**. Check **Other consumers** to see which calculations, relationships or roles still need a field.
+Choose **Field use > Unused candidates** for a conservative review across the captured reports and model. **No visual found** is a wider list for the selected report. Check **Other consumers** for calculations, filters, relationships and roles.
 
 **Practices** offers Death 2 Recommended, Documenter Compatibility and Custom Enterprise. Choose **Rules** to edit a custom profile using the Death 2 Measures editor. For the equivalent of Download Improved Version, open a local template and choose **Documenter Compatibility → Improved PBIT**.
 
@@ -75,13 +81,16 @@ Choose **Open file** or press **Ctrl+O**. Use a saved PBIX, PBIT, RDL, BIM, PBIP
 
 Open an **.rdl** file or select **Paginated definition (RDL)** for a paginated report in Power BI Service or Fabric. The **Reports** page opens its saved layout. Start with the counts of datasets, textboxes, parameters, groups and filters. A static layout can contain textboxes and no datasets.
 
-- Choose **Layout kind** to show declared fields or a role such as textbox, group or filter. Search for a dataset, field or location. Select a name to open the dictionary. **Export CSV** includes the summary and matching rows. Reset restores the full list.
+- Use **Layout dataset** to isolate a dataset before filtering by kind. **No dataset match** collects references whose scope could not be resolved. The picker is disabled on a static layout. A dataset row counts declarations, distinct fields with a match, matched references and unresolved items. A declared alias can have several references. **No reference observed** means the reader found no match in this saved layout.
+- Choose **Layout kind** to show declared fields or a role such as textbox, group or filter. Search for a dataset, field or location. Select a name to open the dictionary. **Export CSV** includes the summary, matching rows and dataset IDs. The summary always describes the full report. Reset restores the full list.
 - **Matched in dataset** means a reference resolves to a field declared in that report's dataset. It cannot establish a Power BI semantic model link. Dynamic references, unsupported expressions or ambiguous aliases can remain unresolved. Check **Coverage** before drawing conclusions.
 - In **Binding review**, **RDL_LAYOUT_ONLY** means the read stops at the saved layout. Even when all aliases match, verify the actual source and runtime output separately in Report Builder. **RDL_LAYOUT_PARTIAL** also flags skipped constructs or unresolved references. Check their dataset scope before relying on field counts.
 - This read omits connection strings, dataset commands, text values and parameter defaults. It never runs the report, evaluates expressions, connects to a declared source or retrieves data rows. Printed page counts depend on rendering and are unknown. The HTML overview identifies the saved paginated layout. A technical guide shows its summary and a **Review layout** button. On a static report, **Layout summary only** is expected when there are no dataset fields or expressions.
 - Choose a **private technical guide** to include layout details. Open **Reports** in HTML, **paginated-report.md** in Markdown or **paginated-report.csv** in CSV. Word and PDF include a paginated report section. The business edition can include the approved report name. Layout details stay private.
 
 In the optional source project, try **test-inputs → Paginated → Depot dispatch.rdl**. The Shipments dataset declares two fields. Filter to **textbox** to see two matched references. Search for **PalletTotal** to keep only the Pallets field. An exported CSV now has one layout summary and one result. Open **Opening hours.rdl** for a single static textbox.
+
+For a two-dataset example, choose **Samples → Route capacity** or open **test-inputs → Paginated → Route capacity.rdl** in the development folder. Choose **Trips** under **Layout dataset**, then **dataset field** under **Layout kind**. Find **RouteCode**. Four references match this alias in Trips. Change the dataset to **Routes** to see one match for the identically named alias there. Reset and search for **RunCode** to see a declaration with no observed reference. The sample includes grouping, sorting, filtering, a calculated field and parameter choices. Its connection and commands are fictitious. Open it only for layout inspection.
 
 **Why is there only one row for 29 textboxes?** A saved page can contain headings, labels and other static text without referring to any dataset. The two paginated definitions checked in December 2026 each had 29 textboxes, zero datasets, zero parameters, zero groups and zero filters. Both had a single **Static text layout** row. The reader counts the boxes without copying their text into the guide. **Complete** here covers the saved static layout only. It says nothing about rendered pages or printing. With the optional source project, open **test-inputs → Paginated → Transfer board.rdl** and review **Reports**. The invented transfer schedule has the same counts.
 
@@ -119,9 +128,17 @@ Try the Retail sample. Search for **Margin** and choose the one under **Northwin
 
 ## Reports and relationships
 
-Choose **Reports**. The six totals count distinct pages, placements, types, referenced tables, measures and columns for the current filter. A visual with no fields still counts. Click a type bar, then a page bar. Export the intersecting rows to CSV. **Reset** clears the selection. Open a visual to see its fields and select one to inspect other consumers. Use **Alt+Left** to return.
+Choose **Reports**. The six totals count distinct pages, placements, types, referenced tables, measures and columns for the current filter. A visual with no fields still counts. Layout groups hold other visuals. The desktop and HTML report views keep groups out of placement totals, page counts and visual CSVs. Each child visual counts once. Group entries remain in the technical inventory. Click a type bar, then a page bar. Export the intersecting rows to CSV. **Reset** clears the selection. Open a visual to see its fields and select one to inspect other consumers. Use **Alt+Left** to return.
+
+When you select **Measures** or **Columns** under **Field type**, the chart ranks pages by the number of matching placements. Ties stay in report order. Pages with zero matches remain available. The selected totals change with the filter. The complete report totals stay in the tile headings or above the list in HTML. **Reports > Pages** counts distinct direct fields on each page across all references, including sorts. A field on three pages counts once on each page and once in the report total. **Export CSV** retains the original seven-column page inventory. **Page totals CSV** includes distinct counts and separates saved phone positions from unknowns. In a guide with CSV output look for **tables/page-totals.csv**.
 
 Choose **Visual fields CSV** in the desktop app or a private technical guide for one row per selected visual and resolved field. It keeps every field on a matching visual. **Visual Name** is the screened source identifier when available. **Title** is the display label. A hierarchy includes its level, and multiple uses of the same field share a row. **No resolved field** can mean a decorative visual or an unresolved binding. Check **Coverage → Binding review** before drawing conclusions.
+
+When the report uses a field only to sort a visual, **Field references** offers two choices. **All references** includes those fields. **Related fields** omits just the sort-only pairs. It keeps fields with any other role, including filters and tooltips, and retains placements with no fields. Selecting **Measures** keeps all the fields of each matching visual. A sort-only measure can therefore change both the placement count and the number of rows exported. The technical guide adds **tables/related-fields.csv** when the views differ and CSV is selected.
+
+The **Visual fields CSV** button uses different filenames for each selection. Save **Visual fields.csv** for all references and **Related fields.csv** for the narrower view. Keep both when comparing results. A caption can have the same text as a field without referring to it. Review the table name and the evidence column before counting a match.
+
+Try **Samples > Retail > Reports**. Search for **Margin**. The model measure has three placements across the report set. In **Related fields** it appears on two. The remaining placement uses Margin to sort. **Reset** restores all references. In **Field use**, all three placements still count toward impact. A visual with no explicit title may show a readable type label. Use the source name and ID to tell repeated labels apart.
 
 **Mobile layout** shows **Saved** when the shared reader can link that placement to its mobile definition. **Unknown** can mean missing or unsupported evidence. Neither value rates the design on a phone. A technical guide with CSV selected and at least one visual also contains **tables/visual-fields.csv** for the full scope. **Export CSV** continues to give one row per visual.
 
@@ -129,12 +146,16 @@ When at least one placement has saved mobile evidence, **Reports > Visuals** off
 
 ### Compare a report with a CSV
 
-Open a local PBIT with one report. Choose **Reports > Compare CSV** or **Coverage > Source info > Compare CSV**. This private review uses the entire template, including placements outside your current report filter. It runs offline. The CSV is read as text. No expressions or formulas run.
+Open a local PBIT with one report. Choose **Reports > Compare CSV** or **Coverage > Source info > Compare CSV**. This private review runs offline. The CSV is read as text. No expressions or formulas run.
 
-1. Select **Visual fields**, **Custom visuals** or **Source dates**. **Save current CSV** gives you a reference with the supported headings and the source file’s SHA-256 fingerprint.
+1. Select a **Comparison sheet**. Start with **Full template**. When you open the dialog from filtered visuals you can also choose **Current visual filters** on the **Visual fields** and **Related fields** sheets. Match the filter and field scope used for the reference. **Save current CSV** gives you the supported headings and the input file’s SHA-256 fingerprint.
 2. Choose **Open reference** and select a UTF-8 comma-separated file. An existing visual fields or package export also works. For other formats, map a copy to the example headings. Keep the original export. Never add a fingerprint to an export whose source you cannot verify.
 3. Check the source notice and the header summary first. A different or blank value in a fingerprint column blocks comparison. Without that column the source remains unknown. A matching fingerprint is a declaration about the input. It cannot identify or authenticate an exporter.
 4. Choose **Differences** for changed cells or rows found on only one side. Check **Unknown or ambiguous** for missing evidence, repeated identifiers or withheld values. **Equal** concerns compared properties only. **Save results** includes all observations, even when the screen is filtered. A fresh comparison starts when you reopen the dialog.
+
+Choose the sheet that matches the question. **Visual fields** and **Related fields** compare placement and field pairs. **Page totals** compares counts by page. **Model fields** compares model columns, calculated columns and measures by table, name and kind. It separates related placements from all placements. **Unused candidates** applies the same model scope to the review list. Both model sheets exclude private tables and report-local measures. Review those separately in **Table details** and **Report measures**.
+
+**Relationships** compares the two endpoint paths in source order, cardinality, filter direction and active state. **Query use** compares query paths and categories, known functions, steps and consumers. **Custom visuals** checks packages and placements. **Source dates** keeps the file, document, model and processing clocks separate. A sheet with no rows offers no evidence of a match. Save an unaltered copy of each external CSV alongside the original template and record the filters used.
 
 Visual rows match by page, source visual name, related table, field and level. Keep the level column even when empty. Each field appears once per placement. An image can have a blank field. Mobile and custom flags accept Yes or No, TRUE or FALSE and 1 or 0. Missing mobile evidence cannot establish No. Packages match by key, including a GUID or Visual GUID header. Dates match by property. Compare the displayed value and its source independently. Use the shown UTC date format. Times without a time zone stay uncertain. Extra columns are counted and excluded. The limits are 30,000 rows, 64 columns and 16 MiB per input.
 
@@ -154,6 +175,8 @@ Return to **Custom visuals** and search for **RibbonShift142**. Its publisher an
 
 Choose the package details option in a private technical guide to include permitted descriptions, addresses, API version, visual name and class. Manifest claims are unverified statements. The viewer does not execute visual code or follow links. Author contacts stay out of the guide. A package with zero placements is different from a placement without a manifest.
 
+For a running Power BI Desktop report, the shared reader checks the selected process and its saved layout before reading package declarations. Save changes in Desktop and reconnect to refresh that evidence. A live model can contain edits absent from a saved template. Open the exact PBIT for a reproducible CSV comparison.
+
 ### Report measures
 
 In **Reports > Report measures**, filter by report and visual use. Each report owns its local calculations, even if their names match. Try Retail and select **Used in visuals**. Both reports have a local Margin. East subtracts shipping and West subtracts 125. Search for **[Shipping]** to isolate East when screened DAX is visible. Use **Reset** and select **All reports** to widen the scope.
@@ -172,6 +195,12 @@ Choose **Field use** in a project with fields and reports. You can also open **S
 
 **Tables without visuals** finds fields whose entire table lacks a direct placement within the selected report scope. **No linked layout** means usage is unknown. A blank count carries that uncertainty. Selecting a report keeps its own measures and those from a verified model. Indirect DAX references and role restrictions remain separate from direct placements. The technical view can filter hidden objects, including fields in hidden tables.
 
+In a private technical review, **Unused candidates** starts with the Death 2 Measures unused-field check and requires a linked layout. It checks for consumers across all captured reports and model links, even when you select just one report. It includes hidden fields. Verify partial coverage, external reports, dynamic expressions and security before removing anything. **Field visibility > Exclude private tables** hides fields belonging to tables explicitly marked private by the source. A hidden table can still be public in this sense. Use **Private tables only** to review the difference. The same two choices are in **Table details > Table category**.
+
+When a query cannot be fully traced, the field list and the **Model fields** and **Unused candidates** comparison sheets keep the **Unknown · partial coverage** warning. Omitting Power Query text from a technical guide keeps the warning for known trace gaps. Treat each candidate as a prompt for review. Verify who uses it before hiding or removing the field.
+
+The usual **Field use** CSV keeps its existing columns. With **Unused candidates** selected, the export adds **Unused review** and **Private table**. A technical guide with CSV output includes **tables/unused-fields.csv** for a report with model fields. An empty list contains only the header. When the source declares private tables, **tables/private-tables.csv** lists them separately. The regular **model-tables.csv** keeps its original columns. The full inventory can include private tables. Apply the same visibility scope on both sides before comparing.
+
 ### Follow indirect usage
 
 Start in **Field use > Usage paths**. The current report and any pinned field carry over. Clear the origin filter to see model-wide rules and queries. In a model without a report, open a column in **Dictionary** and choose **See usage paths**. The private HTML guide also has **Usage paths** in the sidebar.
@@ -188,12 +217,16 @@ Start in **Field use > Usage paths**. The current report and any pinned field ca
 
 ### Compare reports on a shared model
 
+For a quick offline test, choose **Samples → Linked reports** and start at step 2. The 16 layouts come from the synthetic Atlas model. Each has five pages and 65 visuals. They share 29 placed model fields. Route 15 adds one field, so its summary shows 30 placed fields and **1** under **Only here**.
+
 1. Choose **Power BI Service** and list the exact workspace names together. Choose a semantic model, select **Definition** or **XMLA**, then use **Review linked reports**. Add two or more reports. Save the connection for later review if needed.
 2. Open the selection and choose **Field use > Compare reports**. This view is also available in private HTML guides with a shared model. Select a reference report. Reports with the same caption keep separate identities.
 3. Choose **Used elsewhere only**. Every result has a direct placement in another selected report and no observed placement here. Choose a field to see the visuals and other consumers, then choose **Back**. **Several reports** shows fields shared by multiple reports.
-4. **Export CSV** saves every match for the current reference and filters. The complete technical CSV package includes **tables/report-comparison.csv** with all model fields and no reference selected. The two reference columns are blank in that file.
+4. Choose **Report coverage** to see one row per selected report on this model. Compare the number of pages, visuals, distinct model fields, fields seen **Only here** and fields shared by several reports. Choose a report to see all its placed fields. Choose a positive **Only here** count to see just those fields. The **Only here** placement filter follows the reference report. **One report** finds single-report placements anywhere in the selection.
+5. In **Report coverage**, **Export CSV** saves the entire selected model’s report list, including coverage limits and report IDs. Choose **Compare fields** to return to the previous filters. Clicking a field opens its visual placements. **Back** restores your comparison.
+6. In the field list, **Export CSV** saves every match for the current reference and filters. The complete technical CSV package includes **tables/report-comparison.csv** with all model fields and no reference selected. The two reference columns are blank in that file. The report summary is in **tables/report-coverage.csv** and **markdown/report-coverage.md**. The private Word and PDF guides include a **Report coverage** section.
 
-A missing reference layout makes the local count unavailable and disables any inference of absence. Partial coverage can miss visual references. Report-local measures remain in **Field use**. This comparison uses confirmed model links and observed visual placements. Check calculations, relationships and role rules before removing a field.
+A missing reference layout makes the local count unavailable and disables any inference of absence. Partial coverage can miss visual references. Report-local measures remain in **Field use**. This comparison uses confirmed model links and observed visual placements. Check calculations, relationships and role rules before removing a field. A blank count or dash means unavailable. If any selected layout is missing, **Only here** cannot rule out a placement there and stays unavailable for every report. **Selected reports only** means additional known reports were left out. Even when all listed reports are included, the service may hide other consumers from your account.
 
 ### Compare City Fares and Route Load
 
@@ -238,6 +271,8 @@ Technical export has separate **Screened DAX** and **Screened Power Query** opti
 1. Choose **Samples** and **Orchard**. Open **Power Query map**. This view appears when the current model includes Power Query evidence.
 2. In **Query steps**, find **Packing list**. Its inputs are **Dispatches** and **MinimumBoxes**. Select a name to open the object, or **Impact** to see downstream references. Steps follow declaration order. A listed step can exist without contributing to the result.
 3. Filter for parameters. **MinimumBoxes** is a required number. Values, connection addresses, SQL text and file locations are omitted from the map. A missing type or requirement is unknown.
+
+**Used by queries** lists direct Power Query consumers. **Table used by** shows direct DAX consumers of the loaded table, including calculated tables. These lists answer different questions. Reading one column alone does not create a whole-table link. Search for a consumer or follow its name. The query steps CSV includes both lists. For a protected query, the shared reader can still identify known functions. The map labels a partial trace and omits protected values. A missing step count is unknown.
 4. Select **Column lineage** and find **Net value**. Follow the two inputs from **BoxCount** and **UnitPrice** through the rename and added column. **Static trace** means the supported transformations could be followed in the supplied definition. Row membership, counts and actual values cannot be inferred.
 5. Clear the search. Find **April**. The pivot has no supported static path, so **Stopped** gives the reason. **Partial trace** means some inputs could be followed. **No input fields** applies to a declared empty inline table. Missing fields elsewhere are unresolved.
 6. Choose **Export CSV** to save the filtered view. The step file includes declarations and inputs. The lineage file has one row per path.
@@ -413,13 +448,23 @@ Choose **Ask Your Model** in the left sidebar or press **Ctrl+Q** with a capture
 
 Local answers use a set of common English questions, names, approved aliases and observed relationships. If a question has no clear match, search for the object or use a qualified name. This window reads metadata. It cannot calculate revenue for a date range, query rows, confirm a user's effective access, run DAX or decide that an object can safely be removed.
 
+When **Ask with AI** is unavailable, read the message below your answer. The app keeps recognized questions about data values, rows or effective permissions local. It also stops unresolved matches before a prompt is created. Try **How much revenue did we make last month?** in Retail. To see the calculation instead, ask **What does Revenue depend on?**. The checks recognize common phrasing. Always inspect the prompt.
+
 ### Review an answer with AI
 
 1. Start with a local answer and choose **Ask with AI**. The provider starts **Off**. Choose **Manual chat**, **Local model**, **OpenAI**, **Anthropic** or **Compatible HTTPS**. For connection details and local policy see **Optional AI description drafts**. The app supplies no hosted model. A selected service can charge for requests or retain data.
-2. By default the prompt uses numbered objects, screened facts and your question. Recognized labels in the question are replaced when possible. Other text you type goes into the prompt. Never type secrets or private values. Check spelling variations and names before releasing anything.
+2. By default the prompt uses numbered objects, screened facts and your question. A recognized name such as **'Orders'[Margin]** can appear as **Object 1**. Bracketed IDs in the evidence are the citation key. Other text you type goes into the prompt. Never type secrets or private values. Check spelling variations and names before releasing anything.
 3. **Include object names** enables additional choices where available. **Include approved wording** can add screened current approvals up to 500 characters. **Include screened DAX** can expose logic and identifiers. Drafts, raw source descriptions, role rules and earlier turns are excluded. The evidence panel can show local details that are absent from the prompt.
 4. Choose **Preview request**. Check the exact text, destination and local evidence key. For manual chat, tick **I reviewed the prompt**, choose **Release prompt**, then **Copy prompt**. Use your approved chat and paste its complete reply, including the review code on its own first line. Choose **Check reply**. For a connected provider, approve one request and choose **Send once**. A preview or a tick by itself sends nothing.
-5. Read **Check the citations**. A reply must cite an available ID such as **[E1]** or an aggregate **[Model]**. A valid ID cannot guarantee a true statement. Verify the claim against its evidence. **Use answer** adds the reply beside the local answer for this session. Close to discard it. **Copy answer** copies the question, any accepted reply, local answer and evidence key, including visible names. Check the clipboard contents before sharing.
+5. Read **Check the citations**. A reply needs at least one available ID such as **[E1]** or an aggregate **[Model]**. Verify each claim against the facts. **Results without a citation** lists result rows the reply did not cite. Check whether they matter to the question. A summary can omit detail, and a valid ID alone cannot establish accuracy.
+6. Choose **Edit answer** to correct a reply. **Available evidence** includes IDs the reply missed. Choose **Check changes**. Fix any missing or unknown IDs and review the updated evidence list. **Restore original** discards your changes. Editing never sends another request. Close to discard the proposal.
+7. **Use answer** keeps the reviewed text beside the local answer. The **Edited** label identifies your correction. **Copy answer** includes the question, reviewed text, local answer and evidence key with visible names. Check the clipboard contents before sharing.
+
+### Try a citation check without a provider
+
+1. In **Samples → Retail**, ask **Which reports use Revenue?**. The local result includes West, East and Executive. Choose **Ask with AI → Manual chat → Preview request**. Review the prompt, tick **I reviewed the prompt** and choose **Release prompt**. Leave the prompt in the app.
+2. For this exercise only, type the displayed review code on the first line of **Complete reply**. On a new line type **Revenue reaches West [E2].** Choose **Check reply**. Look for **[E3] East** and **[E4] Executive** under **Results without a citation**.
+3. Choose **Edit answer** and enter **Revenue [E1] reaches West [E2], East [E3] and Executive [E4].** Choose **Check changes**, verify the IDs and choose **Use answer**. Confirm the **Edited** label. Choose **New session** to clear it. IDs belong only to the current question and may differ for other captures.
 
 The last 20 questions in this window are available under **Earlier questions**. Each provider request stands alone. **New session**, **Refresh**, a saved review change or closing the window clears the answer history and AI advice. Refresh rechecks the open capture. If the source changed, reopen or reconnect from the main window. The private audit retains actions and fingerprints. Neither this conversation nor AI assessment advice is published, added to generated guides or sent by scheduled jobs.
 
@@ -449,7 +494,7 @@ In a fresh **Retail** sample, 4 of 37 tasks have text, 2 are approved and 1 is r
 
 **Assess with AI** starts with the selected item, followed by matching findings in priority order. Each group contains up to 16 items. The prompt labels the selection separately from the full capture totals. Names and approved wording are optional. Enable both to have the assistant assess the actual approved wording. Otherwise it receives the measured signals. The assessment never includes formulas, drafts or owner identities.
 
-Review the request and citations as in **Ask Your Model**. **Use answer** retains recommendations and their evidence for this session. The AI cannot set the score, mark a finding resolved or approve text. Choose **Assess next group** to prepare the next selection. Each group requires a separate approval. **Previous advice** and **Next advice** revisit reviewed groups. **AI advice** returns to the last assessment. Starting and accepting a new assessment replaces the previous advice. A filter change alone keeps the original evidence with its reply.
+Review the request and citations as in **Ask Your Model**. Use **Edit answer** and **Check changes** to correct a claim or citation. Compare numbers with the local score and distinguish the filtered list from the entire capture. On Retail, ten measures lack documentation while one of 37 eligible items is ready. **Use answer** retains recommendations and their evidence for this session. The AI cannot set the score, mark a finding resolved or approve text. Choose **Assess next group** to prepare the next selection. Each group requires a separate approval. **Previous advice** and **Next advice** revisit reviewed groups. **AI advice** returns to the last assessment. Starting and accepting a new assessment replaces the previous advice. A filter change alone keeps the original evidence with its reply.
 
 Choose **Save assessment** and select HTML or Markdown. Use a new local file outside the input folder. This saves all eligible findings, the scoring method, counts by type, reasons and next steps. Filters only affect the displayed queue and AI selection. The private file includes visible object names and paths. It omits definitions, owner identities, DAX and AI replies. Check your audience before sharing it. Saving an assessment is separate from generating or publishing a guide.
 
@@ -468,11 +513,15 @@ Choose **Glossary → AI drafts** or **Draft with AI** beside an object. The pro
 
 **Local model** requires a running OpenAI-compatible chat server on 127.0.0.1, its port and exact model ID. The default port is 11434. The app never starts or downloads a model. A local server might forward prompts. A local failure stays local.
 
+Before using an unfamiliar model on your work, check the Retail reports question above. Then try **Business DAX** and **Technical DAX** on the model measure Margin with screened DAX enabled. The expression subtracts Cost of sales from Revenue. A percentage, a per-row result or a guaranteed filter behavior needs evidence. In **Samples → Orchard**, open **Power Query map → Dispatches → Explain**. Look for column selection and renaming. The four declared steps cannot prove that refresh succeeded. Verify each response even if the app accepts the format.
+
 **Hosted providers** require the intended model ID. For compatible services supply the full HTTPS chat/completions address without a query string, credentials or fragment. Enter the key only in the one-time key box. Check the request and choose **Send once**. After a timeout or failure, prepare a fresh preview. There is no automatic retry.
 
 ### Keep or discard
 
 Review the suggested text against its model object. Edit the wording, select individual **Keep** boxes and choose **Keep selected drafts**. The reply must contain plain definitions up to 500 characters each. Discarding keeps the prior wording. Any approved definition remains current until the new term and its link have been reviewed. Use **Review queue** for owners, approval and rejection. Close and press **Ctrl+S** to save the private glossary.
+
+If a model repeats the task, adds headings, returns an incomplete batch or fails to cite an answer, check the requested format. Common instruction echoes are rejected. For **Manual chat**, request a fresh complete response for the same review code and replace the pasted reply. For **Local model** or a hosted service, prepare and review a new preview. A smaller selection can help. Close to return to the local evidence or write your own wording.
 
 Saved draft history records the method, model, time, source revision, fact and reply fingerprints and review action. A separate audit under LocalAppData in Death2Documentation and Assistant records actions and digests. Keep both private. Prompts and keys are excluded from the audit. Administrators can restrict this session with D2DOCS_AI_POLICY set to **off** for no assistance, **local** for loopback only or **offline** for loopback and manual handoff. No setting is required to leave drafting off.
 
@@ -500,7 +549,7 @@ Open a model or a saved report layout. In **Practices**, choose **Measures revie
 
 **Death 2 Recommended** starts each capture with the 65 built-in Death 2 Measures rules. The enabled checks depend on the artifact and the available metadata. Use this profile for a general review across models and reports.
 
-**Documenter Compatibility** focuses on four published areas of visual use. It is an independent interpretation. One point means one finding. It does not calculate a vendor grade or reproduce private thresholds.
+**Documenter Compatibility** checks calendars, unused fields, unused tables and custom visuals. It uses Death 2 Measures observations to distinguish missing visual placements from dependencies. The rules are independent. One point means one local finding. No vendor grade is calculated.
 
 **Custom Enterprise** uses your applied rules for this capture. Otherwise it opens the Enterprise settings you chose to remember on this PC, or starts with the Measures defaults. Choose **Rules** to make changes. You can switch between profiles without losing the applied Enterprise settings for this capture.
 
@@ -508,25 +557,43 @@ Open a model or a saved report layout. In **Practices**, choose **Measures revie
 
 ### Read the compatibility checks
 
-**DC01 · Auto date/time evidence** finds generated calendar markers or a generated calculated calendar recognized by the shared reader. A clear result cannot establish the original Desktop setting.
+Choose **Practices → Documenter Compatibility**. In 1.3.0, **All models and reports** opens with the four check families together. A check can appear once for each model or report. Select a name to focus on one. The totals at the top use the selected scope. **Action needed** shows checks with findings. **No findings** includes limited checks where nothing was confirmed. A check can have both findings and limited coverage.
 
-**DC02 · Visible fields without a visual** lists visible columns and measures with no direct visual placement. The finding can still have other references. Inspect **Field use** and **Dependencies** before making changes.
+- **DC01 · Auto date/time** looks for generated calendar markers or a recognized generated calculated calendar. Inspect the date hierarchies before changing Auto date/time in Desktop. A clear result cannot establish the original Desktop preference.
+- **DC02 · Unused fields** counts visible model columns and measures without an observed consumer. The review checks the linked layouts together, including hidden pages, filters, model calculations, relationships, sort keys and security. A field used by another captured report stays protected. Report-local calculations belong to their report.
+- **DC03 · Unused tables** checks each visible table and its members. A relationship, filter or calculation can protect a whole table. Its own storage partitions alone do not count as consumers. Private tables and generated calendars stay out of the visibility list.
+- **DC04 · Unused custom visuals** checks verified imported packages against saved placements. Unverified declarations are separate. Check **Death 2 Recommended → R15** for those leads.
 
-**DC03 · Visible tables without a visual** lists visible tables with no resolved field placement in linked reports. A bridge, a calculation group or a disconnected parameter can still be necessary.
+Expand a rule and choose an object to inspect it. **Show hidden and excluded** adds hidden candidates and explains why other objects stay in place. Searching by object or use category includes hidden and excluded matches, even when the box is clear. The complete matching rule stays available. **Unused fields CSV** and **Unused tables CSV** contain both visible and already-hidden candidates. **Visibility review CSV** adds the objects with no placement that were excluded, including their reasons. These three lists follow the matching rules and the chosen scope. A disabled download has no rows for this selection.
 
-**DC04 · Custom visuals without a placement** compares identified packages with placements in the saved report. The broader checks can also flag declarations without a verified package. Report and model results appear under their own names in **Model or report**.
+A visible candidate counts once. **Hidden by table** means the parent hides the object in the field list even when the field's own flag is clear. Already-hidden candidates and exclusions contribute zero points. **Limited** means some evidence is missing. With no linked layout the review cannot identify unused model fields or tables. Review external reports and ad hoc users before changing a copy.
 
-**Limited** means the evidence is incomplete. With no linked report layout, the app cannot conclude that all of a model's fields or tables lack usage. Even a complete layout covers only the selected report scope. A hidden page still counts as a page.
+Try **Samples → Atlas → Practices → Documenter Compatibility**. Expand **DC02**. Of 18 fields without a visual, 17 have other consumers. Only **Reconciliation adjustment** appears as a visible candidate. Turn on **Show hidden and excluded** and find **Review code** to see object security. The model has no table candidate. The report has two unplaced packages. Coverage is limited.
 
-Try **Samples → Atlas**. The model shows 18 visible fields without a direct placement and zero visible tables without a placement. The report has two unplaced packages. The sample has incomplete coverage. The separate **Usage** checks include dependencies, so their counts can differ. In the optional source project, open **test-inputs\Practice lab.pbit** to see a positive case for each of DC01 through DC04.
+In the source project, open **test-inputs\Practice lab.pbit** for a positive example of each check. The metadata fixture includes one generated calendar, two visible field candidates, one visible table candidate and two unplaced packages. The two candidate downloads contain three fields and two tables when hidden items are included. Use this synthetic fixture in Death 2 Documentation. For a Desktop-authored file follow the procedure below.
+
+Older technical guides can show visual-only results under the same DC codes. Rerun the review on the original source in 1.3.0 before comparing counts. **Field use → No visual found** still answers the direct-placement question.
+
+### Compare a reference list or a PBIT copy
+
+With a local PBIT open, choose **Practices → Documenter Compatibility → Compare practices**. This reads the whole template, independently of the current rule filters. Files stay local. Both protected and unprotected templates can be compared when the reader can access the model and report.
+
+1. Choose **Unused fields CSV** or **Unused tables CSV**. **Save current CSV** adds a fingerprint to each data row. When there are no candidates, the export contains only headers. An empty reference cannot confirm a match or identify the source. Choose **Open reference** to load a UTF-8 comma-separated file. Fields match on **Table** and **Field**. Tables match on **Table**. Names must match exactly. A reference containing only the names can confirm presence. Missing properties stay unknown.
+2. Compare **Kind**, **Visibility**, **Hidden** and **Next step** where available. **Kind** distinguishes measures, columns and calculated columns without exposing the formula. **Hidden** is the object's own flag. A reference without a fingerprint cannot prove its source. A conflicting fingerprint stops the comparison. A duplicate identity stays ambiguous. Choose **Save results** to keep the full comparison.
+3. For a before-and-after check, open the original PBIT first. Choose **PBIT visibility → Open reference** and select the other PBIT. Each model table, column and measure is matched by table, kind and name. **Current** is the original. **Reference** is the copy. Look for changes to **Hidden**, the effective **Field list**, and flags changed outside the original candidate list. Changed object names appear on one side only.
+4. This checks visibility. It cannot prove who made the file, or that values, DAX, security and relationships stayed the same. Review those separately before distribution.
+
+In the full local project, open **test-inputs\Practice lab.pbit** and compare with **examples\v130-practices\Practices\Copies\Reviewed lab.pbit**. With **Reconciliation adjustment** and **Renewal assumptions** hidden in the copy, expect two flag changes and three field list changes. **Annual uplift** inherits the third change.
+
+Open **Before\index.html** and **After\index.html** under **examples\v130-practices\Practices**. In each technical guide choose **Measures review**. Compare the action counts and the two candidate downloads. Already-hidden objects still appear in the downloads. The **Visibility review CSV** also explains exclusions. The **Before review** and **After review** folders contain the separate handoffs, including **Compatibility.json** version 2.
 
 ### Save an improved template
 
 1. Open **Samples → Atlas** or a trusted, unprotected PBIT with an embedded model and a saved report. Go to **Practices → Measures review → Documenter Compatibility → Improved PBIT**.
 2. Search for **Reconciliation adjustment** in Atlas. Read the dependency note. Check the box and choose **Review selected**. Clearing a search leaves your choices intact. **Back** lets you change them.
-3. Check the entire selection. Fields from DC02 and tables from DC03 qualify. A table hides its fields from the field list. Hiding never removes data or enforces security. Other reports and unresolved bindings can still use the object.
+3. Check the entire selection. Only the visible candidates from DC02 and DC03 qualify. **Visibility preview** counts explicit changes and additional fields hidden by a selected table. Each inherited field keeps its own flag. Hiding never removes data or enforces security. Other reports and unresolved bindings can still use the object.
 4. Choose **Save new PBIT**. Use a new name in an existing local folder outside the source folder. The app rechecks the original, reopens the new package and verifies the selected visibility flags and every other package part. **New template verified** means those checks passed.
-5. Keep this copy private. It still contains the source queries, connections, role definitions and report assets. Review it separately in Power BI Desktop. Desktop may prompt for parameters or run queries. Only open trusted files. To undo, discard the copy and return to the unchanged original.
+5. Choose **Review copy here** to reopen the saved copy locally. Select **Documenter Compatibility** again and compare the results. Keep the copy private. It still contains the source queries, connections, role definitions and report assets. Review it separately in Power BI Desktop. Desktop may prompt for parameters or run queries. Only open trusted files. To undo, discard the copy and return to the unchanged original.
 
 Direct template export requires a metadata template under 512 MiB with a readable model schema. Binary models, protected or signed packages, and live connections cannot be rewritten here. For a supported local project, use the Desktop route below. **Findings CSV** is available for separate review.
 
@@ -602,7 +669,7 @@ Keep names, conditions and recommendations suitable for private review. An expor
 
 Start with **Review.md**. **Rules.csv** lists each rule and any limits. **Findings.csv** lists scored objects. **Observations.csv** contains the separate Documentation and usage evidence. Do not combine these totals. **Verification.json** records checksums and the source revision. Keep these files together.
 
-For Compatibility, **Compatibility.json** identifies the fixed checks. For Recommended or Enterprise, **Profile.json** contains the reusable rule settings.
+For Compatibility, **Compatibility.json** version 2 identifies the dependency checks. **Unused fields.csv**, **Unused tables.csv** and **Visibility review.csv** cover the whole capture in this folder, even if you filtered the screen. Use the individual CSV buttons for a narrower export. Technical guides with CSV enabled include **tables/practice-fields.csv**, **tables/practice-tables.csv** and **tables/visibility-review.csv**. The existing **tables/unused-fields.csv** is the separate Field use inventory. The HTML guide offers the downloads under **Measures review**. For Recommended or Enterprise, **Profile.json** contains the reusable rule settings.
 
 Open the same authorized revision in Death 2 Measures. Open the **Best practices** rule settings, choose **Import profile** and select the exported **Profile.json**. Compare the object, rule and scope before acting. A saved bundle without query definitions can give different results from the original model. Use a separate copy for any remediation, check downstream consumers and test totals with the owner. The review contains no source model and applies no changes.
 
@@ -707,6 +774,17 @@ Use **Schedules** in the sidebar or press **Ctrl+T**. A job reads every accessib
 3. Choose **Run now**. In **History**, look for **2 generated** and choose **Open index** to see both guides. **Details** shows the result for each report. Choose **Run now** again. Look for **2 unchanged**.
 4. Choose **Delete** when finished. This removes the job and credentials. Your guides and history remain.
 
+### Check workspaces with your own sign-in
+
+Use this optional test before configuring an application. Under **Schedules → New job → Source**, enter the exact names of up to ten shared workspaces, one per line. You can also use IDs and full Power BI or Fabric links. Include the workspaces containing thin reports in **Report workspaces**. Put a workspace in **Additional model workspaces** only when you need its models without processing its reports.
+
+1. Select the intended formats and relationships under **Output**. Return to **Source → Check my access**. Confirm the scope and use the same Microsoft account as in **Connect**. The app checks exact names, reads definitions and renders temporary business guides. It skips branding, saved credentials, Task Scheduler and GitHub. No job, output guide or run history is saved.
+2. Compare each numbered workspace with the order of your entries. A report that uses another selected workspace's model contributes to **linked across workspaces**. A model used by multiple reports counts once under **shared models**. If the same name matches several workspaces, supply the ID or link instead.
+3. When the check succeeds, you can select **Require all checked reports**. This saves the expected report IDs with the job after review. It is available for up to 2,000 checked reports. A missing ID holds delivery even during the first publication or if a replacement has the same name. Additional reports are still included. Choose **Use these IDs** to fill in the source fields. **Close** leaves them alone. Only IDs are accepted when saving. Review the IDs before granting recurring access.
+4. Under **Microsoft Entra application**, enter the tenant ID, application ID and your approved credential. Choose **Check app access**. If you selected a requirement in step 3, the application must find every required ID in its original workspace. Equal totals alone can hide a missing report. A successful Microsoft sign-in proves only your own access. A scheduled job never falls back to it.
+
+If an expected report was deliberately retired, check the selection again and review which IDs will be dropped, or choose **Clear requirement** before reviewing and saving. **Allow removal of guides for missing reports** must be off while requiring a report list. Removing a requirement does not delete published guides.
+
 ### Connect an application identity
 
 1. Use a Microsoft Entra application and service principal approved for your organization. This is separate from **Connect** and your interactive Death 2 sign-in. You do not need to add a redirect URI for scheduled jobs. The job uses application credentials to request Power BI and Fabric tokens. It never falls back to a personal sign-in. See [Microsoft's client credential flow](https://learn.microsoft.com/en-us/entra/msal/dotnet/acquiring-tokens/web-apps-apis/client-credential-flows).
@@ -715,6 +793,12 @@ Use **Schedules** in the sidebar or press **Ctrl+T**. A job reads every accessib
 4. For a thin report, add the model's workspace under **Additional model workspaces** if it is outside the report list. The job checks the dataset ID before using a link. Additional workspaces supply model metadata only. Shared models can appear in more than one guide. Paginated reports use the available RDL layout metadata. Hidden, unsupported or ambiguous bindings can limit coverage.
 5. Enter the directory (tenant) ID and application (client) ID. Prefer **Windows certificate**. Use the 40-character thumbprint of an unexpired RSA certificate in Current User › Personal whose private key this account can use without a prompt. Its public certificate must be registered with the Entra application. Alternatively choose **Application secret** and enter the secret value in the masked field. Replace credentials before expiry.
 6. The available report set depends on the service principal, capacity, license and item type. An interactive user can see a different inventory. Check the expected report count in a **Dry run**, especially for Premium Per User workspaces. A successful dry run cannot establish whether additional items are invisible to this identity.
+
+**Test without saving**. Choose **Check app access** and confirm the application, tenant and number of workspaces. The test uses the certificate or client secret entered on the Source page. It reads the selected definitions, renders temporary guides in the requested formats and rechecks the inventory after a complete read. It never registers a task, saves a credential, writes history, reads a saved secret or contacts GitHub. The output folder and corporate branding are skipped. Choose **Close** to return to your settings. A secret entered in the form stays there until the job is saved, reloaded or closed.
+
+Compare the numbered workspace counts with **Check my access**. If **required missing** appears, check whether a report was moved, removed or hidden by permissions. A new report with the same name has a different ID. Keep the requirement until you understand the difference. If the application check fails, review the principal's existing access with your administrator. Keep credentials private.
+
+**Test the saved job**. Choose **Local files only** and **On demand** first. Review and save, then choose **Dry run** to test the stored credential and branding. Choose **Run now** and **Open index** to inspect the guides. On an unchanged second run, look for **unchanged** in History. If a private repository is later approved, review its settings, save again and run a new dry run before enabling a schedule.
 
 ### Choose the output and GitHub destination
 
@@ -732,13 +816,22 @@ Use **Schedules** in the sidebar or press **Ctrl+T**. A job reads every accessib
 2. Choose **Dry run**. The app reads definitions, renders in temporary storage and checks any repository. A GitHub App may request a temporary access token. No guides or Git changes are saved. **History** records the outcome. Use **Run now** when ready. Review the generated index, report count and any GitHub change.
 3. In **Schedule**, set **Daily**, **Weekdays** or **Weekly**, enter a local 24-hour time such as **06:30** and choose a day for weekly runs. Choose **Review & save → Save & schedule**. Check the next run in **Schedule**. The desktop app can be closed.
 4. The built-in Windows task runs under your signed-in Windows account, including when the screen is locked. It cannot run while you are signed out. It can catch up when Windows is next available. It uses the installed **d2docs.exe**, runs without elevation, stores no Windows password and does not overlap another run of the job. The Windows task has a six-hour limit. See [Windows interactive token tasks](https://learn.microsoft.com/en-us/windows/win32/taskschd/principal-logontype). For an existing unattended runner, choose **On demand** and run the CLI under its own configured Windows identity with that profile loaded.
-5. **History → Refresh** shows recent runs. Choose **Details** for report status, elapsed time, branch, commit, change count and the GitHub URL when available. **Open index** checks the local files first. Each run has its own index under the job's **runs** folder. Changed guides go in fresh folders under **guides**. An unchanged guide can be linked by several indexes. Keep these folders together.
-6. Choose **Pause** to remove the automatic trigger while retaining manual access. To resume, select a frequency and save again. Before moving a portable copy or uninstalling, pause its jobs. Keep both executables together. Reopen the new version and save to register the new location.
+5. **History → Refresh** shows recent runs. Choose **Details** for the build, trigger, identity type, counts per workspace, inventory recheck, report status, elapsed time, branch, commit, change count and the GitHub URL when available. **Open index** checks the local files first. Each run has its own index under the job's **runs** folder. Changed guides go in fresh folders under **guides**. An unchanged guide can be linked by several indexes. Keep these folders together.
+6. Choose **Pause** to remove the automatic trigger while retaining manual access. To resume, select a frequency and save again. Before moving a portable copy or uninstalling, pause its jobs. Keep both executables together. Reopen the new version and save to register the new location. If **Schedule needs review** appears, the task command differs from this copy, the current revision or its working directory. Confirm the installation path before saving again.
+
+### Verify a scheduled publication
+
+1. With the intended application credentials, run **Dry run** on the approved private repository and compare the counts to the source. A workspace marked **Inventory unavailable** could not be read. A count of zero with a successful listing means the service returned no reports. Both conditions hold delivery.
+2. Choose **Run now**. Check the local index and the destination branch. For a dedicated branch, compare its commit with **History → Details**. For a pull request, inspect the proposed branch without merging it during testing. Check both HTML and Markdown links.
+3. Let Windows start a run while you are signed in and the app is closed. Check the last run in Windows Task Scheduler and match the time with **Scheduled request** in History. This label records the invocation passed to the CLI. A person can also invoke that command, so the label alone cannot prove that Windows fired the trigger.
+4. On an unchanged dedicated branch, look for **Already current**, zero file changes and zero changed report folders. With one approved test report changed, check that only its folder and any shared index or ownership files differ. A shared model change may legitimately affect several reports. A repeated open pull request can say **Reused** and still show differences against its base.
+5. After a failed job, inspect the issue codes and the last verified branch before retrying. Resolve the cause and run **Dry run** again. Confirm that missing reports, unavailable permissions or changed inventory held publication. Check that a retry reused any verified commit or created only the expected change. After rotating credentials, save again and repeat the checks.
 
 ### Understand results
 
 - **Generated** means a new guide was saved. **Unchanged** means the approved edition, brand, formats and existing guide files matched. A damaged guide is left intact and rebuilt in a new folder. Each run still reads current metadata.
 - **Checked** is a dry run. **Partial** means some evidence could not be verified. **Failed** means the report could not be processed. The job continues with other readable reports. A missing model, empty workspace, permission failure or inventory change can hold the entire GitHub delivery. Check workspace and model access, then run again.
+- **JOB_REQUIRED_REPORT** means an expected report ID is missing from the application inventory. Compare access and the source list before revising the requirement. A job can generate local guides for the reports it can see while holding the entire GitHub delivery.
 - Temporary Microsoft throttling, timeout or service responses can trigger up to two retries on read requests. A requested wait over 30 seconds ends that attempt. Credentials and GitHub writes are never retried by this read handler. For repeated failures, wait for the service to recover before trying again.
 - **Already current** means no repository update was necessary. **Review requested** identifies a pull request. **Published** confirms the dedicated branch. **Branch ready**, **Commit prepared** or **Unconfirmed** after an interrupted run means you should inspect GitHub before retrying. An interrupted request can have succeeded remotely.
 - If the workspace is too large, try one format or split the workspace selection across separate jobs and repository folders. GitHub delivery is bounded to 20,000 files and 128 MiB per batch, 32 MiB per guide and 16 MiB per file. A truncated repository tree or invalid ownership record stops publication.
@@ -747,6 +840,16 @@ Use **Schedules** in the sidebar or press **Ctrl+T**. A job reads every accessib
 ### Use the CLI
 
 The desktop and command line share the same jobs. Run these examples from PowerShell in the installed program folder, or add the full path to the executable. Choose a writable working folder for the JSON file. Job files contain settings only. **jobs template** creates a new file and refuses to overwrite an existing file.
+
+For an application check before saving, use a local workspace specification like **test-inputs/Automation/check-app.json** in the source project. Replace the sample IDs with approved IDs. Set **certificateThumbprint** to a current Windows certificate thumbprint or supply just **clientSecret** through a trusted process using **--credentials-stdin**. Never put the secret in JSON on disk, command arguments or a shell history. Use a local, on-demand specification without a brand, schedule, repository or GitHub credentials.
+
+```powershell
+.\d2docs.exe jobs check-app --file ".\check-app.json"
+```
+
+The command above uses a certificate. This check requires the same license as a run. It returns a summary with the credential type, counts for each workspace, missing required counts, recheck status and issue codes. It does not save a job or run. Use **automate --dry-run** for a job already saved with protected credentials.
+
+To try a local job without any application credentials, use the offline template.
 
 ```powershell
 .\d2docs.exe jobs template --offline --out "$env:TEMP\d2d-example.json"
@@ -782,7 +885,21 @@ Inspect **result.permissions** and **result.job**. Copy **result.approval** from
 .\d2docs.exe jobs history --job "Offline preview"
 ```
 
+```powershell
+.\d2docs.exe automate --job "Offline preview" --dry-run --summary
+```
+
+```powershell
+.\d2docs.exe jobs audit --job "Offline preview"
+```
+
+Use **--summary** for a counts-only run result. It works with or without **--dry-run** and keeps the run's exit code. The default command still returns detailed report information. **jobs audit** reads up to 30 recent history entries and returns summaries for the current save, newest first. Saving again, even with only a replacement credential, starts a new comparison period. The **earlierOrLegacyRuns** count includes entries outside the current save and older entries without summaries. **jobs history** still shows those details. Reading an audit does not run the job. Check each entry's **exitCode**.
+
+The summary omits job and report names, IDs, file paths, URLs, credential values and branch or commit identifiers. It includes timestamps, counts, diagnostic codes, the credential type, and the comparison with the repository base when one finished. Missing change counts indicate that a comparison was not completed. Review even aggregate information before sharing it.
+
 For a live job, omit **--offline** and replace every example ID, repository and folder before preview. Set **formats** to **both**, **md** or **html**. Use **certificateThumbprint** for a Windows certificate. Omit **gitHub** for local-only runs. In **gitHub**, omit **branch** for a pull request. Add **branch** to publish directly. For a GitHub App, set **appId** to its client ID and **installationId** to its numeric installation ID. Omit **schedule** for manual runs. Here is a weekly schedule field.
+
+The optional **requiredReports** field is an array. Each report workspace must appear exactly once with its **workspace** ID and a nonempty **reports** array of distinct IDs. The on-demand example in **test-inputs/Automation/required-reports.json** uses synthetic IDs. For a job without a verified inventory, omit the field.
 
 ```powershell
 "schedule": { "frequency": "weekly", "time": "06:30", "day": "Thursday" }
@@ -860,6 +977,12 @@ For unattended activation, direct one key from a trusted secret provider to **d2
 
 ```powershell
 .\d2docs.exe inspect --sample Retail
+```
+```powershell
+.\d2docs.exe inspect --sample "Linked reports"
+```
+```powershell
+.\d2docs.exe build --sample "Route capacity" --profile technical --formats html,md,csv --out C:\D2Guides\RouteCapacity
 ```
 
 Add **--info** to inspect the source category, model compatibility and available dates. Only request these details for a private review.
@@ -951,22 +1074,22 @@ Keep the matching **d2docs.exe** next to the desktop executable for installation
 
 ## Optional setup and rollback
 
-**Install-1.2.0.exe** includes the desktop app, command line, offline manual, example guide and notices. Save setup outside the application folder. Use Windows x64 with .NET Framework 4.8. The app includes its own runtime. If you have a portable ZIP, extract it into a fresh folder.
+The **1.3.0** setup file (**Install-1.3.0.exe**) includes the desktop app, command line, offline manual, example guide and notices. Save setup outside the application folder. Use Windows x64 with .NET Framework 4.8. The app includes its own runtime. If you have a portable ZIP, extract it into a fresh folder.
 
-Download **Install-1.2.0.exe** from the [1.2.0 release on GitHub](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.2.0). Compare its SHA-256 and the signing certificate fingerprint with the release notes before running setup.
+Download **Install-1.3.0.exe** from the [1.3.0 release on GitHub](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.3.0). Compare its SHA-256 and the signing certificate fingerprint with the release notes before running setup.
 
 ### Choose who can use the app
 
 1. Start setup normally. **Just me** is selected by default. It uses **%LOCALAPPDATA%\Programs\Death 2\Documentation\Current** and the **Death 2 Documentation** Start menu shortcut. The personal installation itself needs no administrator approval. The optional Power BI button has a separate administrator review.
 2. For a shared PC, select **All users**. Review **%ProgramFiles%\Death 2\Documentation\Current**. Windows may ask for administrator approval when you install, update, restore or remove. Complete the terms or confirmation in the administrator window. The Start menu shortcut is **Death 2 Documentation (all users)**.
-3. Choose **Install 1.2.0** or **Update to 1.2.0**. After accepting the terms and completing setup, choose **Open app**. If a shortcut could not be created, open **Death 2 Documentation.exe** in the displayed folder.
+3. Choose **Install 1.3.0** or **Update to 1.3.0**. After accepting the terms and completing setup, choose **Open app**. If a shortcut could not be created, open **Death 2 Documentation.exe** in the displayed folder.
 4. Keep setup for maintenance. Choose the original scope to see its active and saved versions. Changing the selection alone leaves the installation alone. A shared installation makes the program available across accounts. Each account retains its own project library, trial or license and settings.
 
 If both copies exist, check the shortcut name. Installers before 1.0.0 created a personal copy. Choose **Just me** to update that copy in place. A second installation in **All users** leaves it intact. Close the app and CLI in every affected session before updating. A canceled Windows prompt makes no changes.
 
 ### Check the installer
 
-The Death 2 Software self-signed certificate covers **Install-1.2.0.exe**. Windows can show an unknown publisher or an untrusted certificate chain. In PowerShell, open the folder containing setup. Run **Get-FileHash .\Install-1.2.0.exe -Algorithm SHA256** for the file hash and **(Get-AuthenticodeSignature .\Install-1.2.0.exe).SignerCertificate.GetCertHashString("SHA256")** for the certificate fingerprint. If either value differs from the release notes or a policy blocks setup, stop and ask your administrator. The app requires no change to Windows trust settings. The individual desktop and command-line executables are unsigned.
+The Death 2 Software self-signed certificate covers **Install-1.3.0.exe**. Windows can show an unknown publisher or an untrusted certificate chain. In PowerShell, open the folder containing setup. Run **Get-FileHash .\Install-1.3.0.exe -Algorithm SHA256** for the file hash and **(Get-AuthenticodeSignature .\Install-1.3.0.exe).SignerCertificate.GetCertHashString("SHA256")** for the certificate fingerprint. If either value differs from the release notes or a policy blocks setup, stop and ask your administrator. The app requires no change to Windows trust settings. The individual desktop and command-line executables are unsigned.
 
 Use **"Death 2 Documentation.exe" --manual** to open help without starting a trial. Use **--license** or **--updates** to open those settings directly. The setup and help windows open on the primary display. You can always open a running Power BI Desktop instance through **Connect**.
 
@@ -1209,7 +1332,7 @@ An inventory containing reports or semantic models opens **Workspace links**. Th
 3. Choose **Review linked reports** to check the model IDs. No layout is read yet. Search by workspace or report name. Choose **Add report** for one layout or **Add all matches** for every remaining match. You can select up to **16 reports**, including an original and 15 thin reports. The list shows up to 300 results at once. If all matches would exceed the available slots, narrow the filter. The app never takes just the first 16.
 
    **Remove** drops one selection. **Clear selection** drops every pick and keeps the filter. **Review linked reports** starts a fresh review. Choose **Save connection** before opening to keep the exact IDs for the next session.
-4. Check the list and choose **Open selection**. With no reports added, this opens the model alone. Each included layout must confirm the model ID in its definition. A denied, changed, oversized or conflicting layout stops the batch. Remove it explicitly and retry. Combined report payloads are limited to 96 MiB.
+4. Review the numbered list in read order and choose **Open selection**. With no reports added, this opens the model alone. Each included layout must confirm the model ID in its definition. A denied, changed, oversized or conflicting layout stops the batch. If a message identifies **Linked layout 16 of 16**, look for number 16 in the current list. The app keeps your selection and stops without a partial result. A model access failure stops the definition read before any attached layout is requested. A missing item can also mean that it moved or is no longer visible. Review the workspace list and current access. You may explicitly narrow the selection and retry. A failure during the final check blocks the guide. Combined report payloads are limited to 96 MiB.
 5. In **Reports**, filter by report to review pages, visuals and field references. In **Dependencies**, select a measure and use **Impact**. The counts refer to the selected reports. Other consumers can exist elsewhere. Each guide build repeats the selected reads.
 
 ### Review 15 thin reports and their original
@@ -1220,7 +1343,7 @@ If **Selected reports only** or **SELECTED_CONSUMERS** appears, the named worksp
 
 If a link changes while layouts are opening, review the list again. If the read exceeds 96 MiB, choose fewer layouts. A failed read cannot silently return a smaller set.
 
-For example, a set of 16 layouts can include an original Atlas report and 15 thin reports. In the synthetic comparison, only Route 15 places **Reconciliation adjustment**. Choose Atlas as the reference and select **Used elsewhere only** to locate that placement. Selecting Route 15 as the reference removes it from that filter.
+For example, a set of 16 layouts can include an original Atlas report and 15 thin reports. In the synthetic comparison, only Route 15 places **Reconciliation adjustment**. Choose Atlas as the reference and select **Used elsewhere only** to locate that placement. Selecting Route 15 as the reference removes it from that filter. To check that report directly, use **Report coverage** and choose the **1** in its **Only here** column. In the full project, open **examples → v130-coverage-reports → Sixteen → index.html**, then **Field use → Compare reports**. The Coverage column in the CSV describes the whole guide. The layout status explains limits on individual rows.
 
 ### Session limits
 
