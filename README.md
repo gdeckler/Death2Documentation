@@ -2,29 +2,36 @@
 
 Build a searchable data dictionary and a guide to the reports that use it. Trace a measure back to its inputs, see where each field appears and approve glossary definitions before sharing them with business readers.
 
-**[Download Death 2 Documentation 1.1.0 for Windows x64](https://github.com/gdeckler/Death2Documentation/releases/download/v1.1.0/Install-1.1.0.exe)** · [Release notes and SHA-256](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.1.0) · [User Manual](USER-MANUAL.md) · [Installation](#install-for-yourself-or-everyone)
+**[Download Death 2 Documentation 1.2.0 for Windows x64](https://github.com/gdeckler/Death2Documentation/releases/download/v1.2.0/Install-1.2.0.exe)** · [Release notes and SHA-256](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.2.0) · [User Manual](USER-MANUAL.md) · [Installation](#install-for-yourself-or-everyone)
 
 > The installer carries the Death 2 Software self-signed certificate also used for Death 2 Measures and Death 2 Tabular 3. Windows may show an unknown publisher. Compare the file hash and publisher certificate fingerprint with the release notes. Follow your organization's software policy.
 
 ## Try it in 30 seconds
 
-1. Open **Death 2 Documentation** with the built-in **Retail** sample. Press **Ctrl+J** and choose **Executive summary**.
-2. Choose **Use outline**. Edit the text and choose **Approve text**. This example works offline without an AI model.
-3. Choose **Generate guide → Private technical guide → Approved guide notes**. In **Output**, enter **Retail First Review** for the report folder name.
-4. Choose **Generate locally** and confirm. Choose **Open guide** and read your summary in **Overview** or **Guide notes**.
+1. Open **Samples → Retail**. Press **Ctrl+Q**, ask **Where is Revenue used?** and press Enter. Follow a numbered reference to see how Revenue reaches seven visuals across three reports.
+2. Choose **Quality assessment**. Filter to **Missing** and **measure** to see ten measures that need a definition. Select **Review definition** to work on one.
+3. Return to the main window and press **F1** to keep the User Manual open as you work. These examples run locally without an account or AI provider.
 
-Press **F1** to keep the offline manual open while you work.
+## What's new in 1.2.0
 
-## What's new in 1.1.0
+- **[Scheduled workspace documentation](USER-MANUAL.md#scheduled-workspace-documentation)** generates a guide for each supported report and a linked index. Choose Markdown, HTML or both. Save locally or deliver to a private GitHub repository through a dedicated branch or pull request.
+- **[Ask Your Model](USER-MANUAL.md#ask-your-model)** traces definitions, dependencies and report usage in the metadata you opened. It can disambiguate names and show source references. It does not query the underlying rows.
+- **[Documentation quality assessment](USER-MANUAL.md#documentation-quality-assessment)** highlights missing definitions and review priorities. Review a finding, refresh the score and save the assessment as a private HTML or Markdown file.
+- **[Optional AI review](USER-MANUAL.md#review-an-answer-with-ai)** expands a local answer or suggests how to improve a definition. Check the exact prompt before sending it. Scheduled jobs run without AI.
 
-- [AI documentation wizard](USER-MANUAL.md#ai-documentation-wizard) lets you draft definitions in batches, explain DAX in business terms and summarize a model, a report or a revision. Review practice advice and check documentation quality.
-- [Review the evidence](USER-MANUAL.md#choose-the-evidence) for each suggestion. Start with a local outline, supply text manually or choose a model. You decide what to send and what to approve.
-- [Choose which notes to include](USER-MANUAL.md#include-approved-notes) when generating a guide. Review business-facing text separately before sharing.
-- [Name the report folder](USER-MANUAL.md#name-the-report-folder) or leave the field blank for a dated name. An existing folder is protected from overwriting.
+## Try a job offline
+
+Press **Ctrl+T → Try offline sample**. Keep **On demand**, choose **Review & save → Save job**, then **Run now**. Open the index to see two generated guides. Run the same job again to see two unchanged guides.
+
+For a live workspace, [connect an application identity](USER-MANUAL.md#connect-an-application-identity) and [review your destination](USER-MANUAL.md#choose-the-output-and-github-destination). Use **Dry run** to check access before publishing. Daily, weekday and weekly tasks can run with the app closed while the same Windows account is signed in. The installed [command line](USER-MANUAL.md#use-the-cli) can also run a saved job. For example, replace the job name below with yours.
+
+```powershell
+.\d2docs.exe automate --job "Nightly Documentation" --dry-run
+```
 
 ## Install for yourself or everyone
 
-Save **Install-1.1.0.exe** outside the application folder. Start setup normally on Windows x64 with .NET Framework 4.8. The desktop app and CLI include their runtimes.
+Save **Install-1.2.0.exe** outside the application folder. Start setup normally on Windows x64 with .NET Framework 4.8. The desktop app and CLI include their runtimes.
 
 | Choose | Who can run the installed copy | Where to find it in Start |
 |---|---|---|
@@ -46,8 +53,10 @@ Each Windows account keeps its own library and license state. A valid perpetual 
 | Select a workspace, capacity or linked reports | [Power BI Service and Fabric](USER-MANUAL.md#power-bi-service-and-fabric) |
 | Review visual placements, dependencies and relationships | [Reports and relationships](USER-MANUAL.md#reports-and-relationships) |
 | Check DAX, Power Query and saved role restrictions | [Expressions](USER-MANUAL.md#read-dax-and-power-query) · [Security and coverage](USER-MANUAL.md#security-and-coverage) |
+| Draft, review and include approved text | [AI documentation wizard](USER-MANUAL.md#ai-documentation-wizard) · [Choose the evidence](USER-MANUAL.md#choose-the-evidence) · [Include approved notes](USER-MANUAL.md#include-approved-notes) |
 | Define terms and review suggestions | [Business glossary](USER-MANUAL.md#write-a-business-glossary) · [Optional AI drafts](USER-MANUAL.md#optional-ai-description-drafts) |
 | Compare revisions and choose rules | [Changes](USER-MANUAL.md#compare-two-revisions) · [Best practices](USER-MANUAL.md#choose-a-best-practice-profile) |
+| Name the report folder | [Output options](USER-MANUAL.md#name-the-report-folder) |
 | Produce HTML, Markdown, CSV, Word or PDF | [Business guide](USER-MANUAL.md#generate-a-business-guide) · [Technical guide](USER-MANUAL.md#generate-a-technical-guide) · [Branding](USER-MANUAL.md#branding-and-printed-guides) |
 | Deploy approved HTML or Markdown | [Publish to a private GitHub repository](USER-MANUAL.md#deploy-a-guide-to-github) |
 
@@ -57,4 +66,4 @@ Review **Coverage** first. A missing reference can reflect incomplete metadata. 
 
 Microsoft connections require your existing access. Embedded sign-in depends on Microsoft Edge WebView2. PDF export uses a supported local browser. AI drafts start off and require a separate review before each handoff. Provider terms and fees may apply.
 
-Use **F1 → Updates → Check for updates** to check this repository on demand. In 1.0.1, choose **Download and install on exit**, then **Yes** at exit to review setup. In 1.0.0, save the installer and close the app before running it. Keep your existing installation scope. GitHub's automatically generated source archives contain the public documentation. Use the signed installer under **Assets** to run the application.
+Use **F1 → Updates → Check for updates** to check this repository on demand. In 1.1.0 or 1.0.1, choose **Download and install on exit**, then **Yes** at exit to review setup. In 1.0.0, save the installer and close the app before running it. Keep your existing installation scope. GitHub's automatically generated source archives contain the public documentation. Use the signed installer under **Assets** to run the application.

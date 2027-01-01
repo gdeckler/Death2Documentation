@@ -1,6 +1,6 @@
 # Death 2 Documentation User Manual
 
-**Windows x64 · 1.1.0** · [Download the signed installer](https://github.com/gdeckler/Death2Documentation/releases/download/v1.1.0/Install-1.1.0.exe) · [Setup and rollback](#optional-setup-and-rollback) · [Release notes](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.1.0)
+**Windows x64 · 1.2.0** · [Download the signed installer](https://github.com/gdeckler/Death2Documentation/releases/download/v1.2.0/Install-1.2.0.exe) · [Setup and rollback](#optional-setup-and-rollback) · [Release notes](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.2.0)
 
 Press **F1** to search these chapters offline. You can keep the manual open while using the application. With Retail open, try **Ctrl+J** to [write an executive summary offline](#try-it-in-30-seconds) and [choose your own report folder name](#name-the-report-folder).
 
@@ -17,6 +17,7 @@ Press **F1** to search these chapters offline. You can keep the manual open whil
 | [Optional AI description drafts](#optional-ai-description-drafts) | [Use the command line](#use-the-command-line) | [Connect to a running model](#connect-to-a-running-model) |
 | [Compare two revisions](#compare-two-revisions) | [Trial and shared perpetual license](#trial-and-shared-perpetual-license) | [Power BI Service and Fabric](#power-bi-service-and-fabric) |
 | [Review practices](#review-practices) | [Check for software updates](#check-for-software-updates) | [AI documentation wizard](#ai-documentation-wizard) |
+| [Ask Your Model](#ask-your-model) | [Documentation quality assessment](#documentation-quality-assessment) | [Scheduled workspace documentation](#scheduled-workspace-documentation) |
 
 ## Start with the Retail sample
 
@@ -26,7 +27,11 @@ For installation, search for **Choose who can use the app**. The examples under 
 
 The app looks for an existing Death 2 perpetual license before starting its own 60-day trial. Choose the shield in the lower-right corner to check your status. Press **F1 → Updates** for a manual release check.
 
-For a quick 1.1.0 walkthrough, press **Ctrl+J** or search this manual for **AI documentation wizard**. The offline outline example works without a model.
+In **1.2.0**, press **Ctrl+T** or choose **Schedules → Try offline sample**. See **Scheduled workspace documentation** to run workspace jobs and publish to GitHub with an application identity.
+
+For a quick walkthrough, press **Ctrl+J** or search this manual for **AI documentation wizard**. The offline outline example works without a model.
+
+For a local question, press **Ctrl+Q** and ask **Where is Revenue used?**. To prioritize missing definitions, press **Ctrl+Shift+Q** from the main window.
 
 ### Your first five minutes
 
@@ -394,6 +399,60 @@ Use **Saved notes** to find retained notes across comparisons and profiles. Filt
 
 **Read the output**. Use **Guide notes** in the HTML guide, search by topic or object, or follow the link to the dictionary. Notes also appear in Markdown under guide-notes.md and object pages, in tables/guide-notes.csv, and in Word and PDF when selected. No approval keys, drafts or request history appear in these notes. A changed capture requires review again. Regenerate a guide after edits. Previously generated files stay unchanged.
 
+## Ask Your Model
+
+Choose **Ask Your Model** in the left sidebar or press **Ctrl+Q** with a capture open. You can also open it from **AI wizard** or choose **Ask about this** on an eligible dictionary entry. The window uses the current capture and your local review. No model or subscription is required for a local answer.
+
+### Find where a measure is used
+
+1. Open **Samples → Retail**. Choose **Ask Your Model**, type **Where is Revenue used?** and press **Enter**. Look for seven direct consumers and a downstream path to a visual. Across this capture the measure reaches seven visuals on three pages in three reports. A direct consumer may be another measure. A visual can use Revenue through that measure.
+2. Expand a numbered entry in **Evidence**. Match the full path to the answer. **[Model]** refers to the capture totals and their limitations. Other numbers such as **[E1]** identify a specific object in this answer. **Inputs** follows the calculation upstream. **Where used** follows downstream links. The app shows up to 16 evidence entries per answer. Counts may cover more items.
+3. Ask **What does Margin depend on?**. The sample contains three measures called Margin. Choose a path in Evidence or type **What does 'Orders'[Margin] depend on?** to select the model measure. Its direct inputs include Revenue and Cost of sales. The app waits for your choice before offering AI on an ambiguous match.
+4. Choose **Find object** or press **Ctrl+F**. Search for **COGS** to find the approved alias for Cost of sales. Select the result to pin it. **Clear focus** removes the pin. **Focus here** pins an answer's subject. The quick follow-up buttons use their subject for one question at a time.
+5. Try **Which reports use Revenue?**, **Which measures are used most often?**, **Which tables are related?** and **Which measures are missing documentation?**. Usage ranks distinct observed consumers. It does not measure visits or query frequency. A visible table relationship may omit its protected key. Missing links can reflect incomplete coverage.
+
+Local answers use a set of common English questions, names, approved aliases and observed relationships. If a question has no clear match, search for the object or use a qualified name. This window reads metadata. It cannot calculate revenue for a date range, query rows, confirm a user's effective access, run DAX or decide that an object can safely be removed.
+
+### Review an answer with AI
+
+1. Start with a local answer and choose **Ask with AI**. The provider starts **Off**. Choose **Manual chat**, **Local model**, **OpenAI**, **Anthropic** or **Compatible HTTPS**. For connection details and local policy see **Optional AI description drafts**. The app supplies no hosted model. A selected service can charge for requests or retain data.
+2. By default the prompt uses numbered objects, screened facts and your question. Recognized labels in the question are replaced when possible. Other text you type goes into the prompt. Never type secrets or private values. Check spelling variations and names before releasing anything.
+3. **Include object names** enables additional choices where available. **Include approved wording** can add screened current approvals up to 500 characters. **Include screened DAX** can expose logic and identifiers. Drafts, raw source descriptions, role rules and earlier turns are excluded. The evidence panel can show local details that are absent from the prompt.
+4. Choose **Preview request**. Check the exact text, destination and local evidence key. For manual chat, tick **I reviewed the prompt**, choose **Release prompt**, then **Copy prompt**. Use your approved chat and paste its complete reply, including the review code on its own first line. Choose **Check reply**. For a connected provider, approve one request and choose **Send once**. A preview or a tick by itself sends nothing.
+5. Read **Check the citations**. A reply must cite an available ID such as **[E1]** or an aggregate **[Model]**. A valid ID cannot guarantee a true statement. Verify the claim against its evidence. **Use answer** adds the reply beside the local answer for this session. Close to discard it. **Copy answer** copies the question, any accepted reply, local answer and evidence key, including visible names. Check the clipboard contents before sharing.
+
+The last 20 questions in this window are available under **Earlier questions**. Each provider request stands alone. **New session**, **Refresh**, a saved review change or closing the window clears the answer history and AI advice. Refresh rechecks the open capture. If the source changed, reopen or reconnect from the main window. The private audit retains actions and fingerprints. Neither this conversation nor AI assessment advice is published, added to generated guides or sent by scheduled jobs.
+
+## Documentation quality assessment
+
+Choose **Quality assessment** in the sidebar, in **Ask Your Model** or in **AI wizard**. **Ctrl+Shift+Q** opens it from the main window. The score and list are calculated locally. You can complete a review without an AI provider.
+
+### Understand the readiness score
+
+The assessment counts one task for each eligible table, column, measure, hierarchy and calculation item, one summary for each visible model, and one description for each report and page. A separate DAX explanation or note about a quality issue does not add another scored item. Hidden or protected objects and unscreened names stay outside the denominator. Report-local measures can count separately from model measures with the same name.
+
+- **Written** includes existing source text, earlier text, drafts and approvals. It describes coverage.
+- **Approved** counts current verified approvals. A new draft can coexist with an older approval.
+- **Readiness** is the number of ready tasks divided by the number of eligible tasks, rounded down to a whole percent. Ready requires a current approval, no pending draft and no open wording flag. Glossary definitions also require an owner. Each task counts once regardless of the number of flags. With no eligible tasks the display reads **N/A**.
+- **High priority** includes stale or conflicting text, missing wording for referenced objects, and missing descriptions for measures, models or reports. Within a priority, items with more direct references come first. An unflagged pending draft has low priority. See **How it scores** for totals by type and the precise counts. A score cannot establish factual accuracy, full source coverage or access rights.
+
+In a fresh **Retail** sample, 4 of 37 tasks have text, 2 are approved and 1 is ready. Readiness is 2%. Revenue needs review because the approved definition differs from the source. Check with the owner before changing intentionally different wording. The queue distinguishes **Missing**, **Draft**, **Review** and **Ready**.
+
+### Fix a finding and reassess
+
+1. Filter by **Missing**, **measure** and **High**. Retail shows ten items. Use **Ctrl+F** to search by name, path, source or concern. Select an item to see its location, priority, references and recommended checks. **Ask about this** explores the object's metadata.
+2. Choose **Review definition** or **Review note**. Review the evidence in the existing wizard. **Use source description** starts an editable copy when suitable source text exists. **Reset** restores the original. You can also write your own text, use an outline or request a draft. Use the glossary for shared terms.
+3. Enter the definition owner and choose **Approve text** when ready. A draft alone cannot make a task ready. Close the wizard to recalculate the score. The changed object stays in view. Choose **Reset** on the assessment to see all findings. If you started from the wizard, the review link returns you to its matching task. Reopen the assessment to see the new score.
+4. Close the review windows and press **Ctrl+S** in the main window to save your private review. Only explicit approvals can change guide content, subject to the generation options. The semantic model and reports are unchanged.
+
+### Get AI advice and save findings
+
+**Assess with AI** starts with the selected item, followed by matching findings in priority order. Each group contains up to 16 items. The prompt labels the selection separately from the full capture totals. Names and approved wording are optional. Enable both to have the assistant assess the actual approved wording. Otherwise it receives the measured signals. The assessment never includes formulas, drafts or owner identities.
+
+Review the request and citations as in **Ask Your Model**. **Use answer** retains recommendations and their evidence for this session. The AI cannot set the score, mark a finding resolved or approve text. Choose **Assess next group** to prepare the next selection. Each group requires a separate approval. **Previous advice** and **Next advice** revisit reviewed groups. **AI advice** returns to the last assessment. Starting and accepting a new assessment replaces the previous advice. A filter change alone keeps the original evidence with its reply.
+
+Choose **Save assessment** and select HTML or Markdown. Use a new local file outside the input folder. This saves all eligible findings, the scoring method, counts by type, reasons and next steps. Filters only affect the displayed queue and AI selection. The private file includes visible object names and paths. It omits definitions, owner identities, DAX and AI replies. Check your audience before sharing it. Saving an assessment is separate from generating or publishing a guide.
+
 ## Optional AI description drafts
 
 Choose **Glossary → AI drafts** or **Draft with AI** beside an object. The provider starts **Off**. Searching, editing by hand and generating a guide never call a model.
@@ -622,6 +681,8 @@ The Word file is a native DOCX. Generation works without Office. PDF uses a new 
 
 ## Deploy a guide to GitHub
 
+For recurring delivery of every report in a workspace, see **Scheduled workspace documentation**. The steps below cover one individually reviewed guide.
+
 For an approved complete business edition, select the GitHub formats under **After generation**. Alternatively generate locally, then choose **Deploy to GitHub**. The first file preview is entirely local.
 
 1. Choose Markdown, HTML or both. Markdown includes a README, model, report and dependency indexes, linked pages, selected diagram images and the optional logo. The app regenerates diagrams from the reviewed edition and verifies their contents before delivery. HTML includes a self-contained index.html. The repository receives a small ownership inventory. Source files, private approvals, Word, PDF, local CSV and sidecars are excluded.
@@ -634,6 +695,120 @@ For an approved complete business edition, select the GitHub formats under **Aft
 If the base changed, preview again. If a branch was created before a request failed, preserve the branch and commit shown. Retry the same reviewed change. The app checks the existing branch and request before reusing them. It never force-pushes. Review a revert through GitHub for any merged change. Prior Git history and copies remain.
 
 This flow has been tested with simulated GitHub responses. No real repository was changed during qualification.
+
+## Scheduled workspace documentation
+
+Use **Schedules** in the sidebar or press **Ctrl+T**. A job reads every accessible report in the selected Power BI or Fabric workspaces, follows approved model links, generates a business guide per report and optionally publishes all the guides together. It includes newly added reports on the next run. You can keep working with the manual open.
+
+### Try it in 30 seconds
+
+1. Choose **Try offline sample**. The job uses Retail and Revised with no network access. Keep **On demand** for this test.
+2. Choose **Review & save → Save job**. Choose **Dry run**. History should show **2 checked**. Dry runs leave the guide library, output directory and repository unchanged.
+3. Choose **Run now**. In **History**, look for **2 generated** and choose **Open index** to see both guides. **Details** shows the result for each report. Choose **Run now** again. Look for **2 unchanged**.
+4. Choose **Delete** when finished. This removes the job and credentials. Your guides and history remain.
+
+### Connect an application identity
+
+1. Use a Microsoft Entra application and service principal approved for your organization. This is separate from **Connect** and your interactive Death 2 sign-in. You do not need to add a redirect URI for scheduled jobs. The job uses application credentials to request Power BI and Fabric tokens. It never falls back to a personal sign-in. See [Microsoft's client credential flow](https://learn.microsoft.com/en-us/entra/msal/dotnet/acquiring-tokens/web-apps-apis/client-credential-flows).
+2. Have your administrator check **Service principals can call Fabric public APIs** for the application's security group and authorize only the required workspaces and items. The principal must be able to list reports and read definitions. Fabric requires read and write permissions on the relevant items for its definition APIs even though this job makes no source changes. Review [Fabric tenant settings](https://learn.microsoft.com/en-us/fabric/admin/service-admin-portal-developer), [reports](https://learn.microsoft.com/en-us/rest/api/fabric/report/items/get-report-definition), [models](https://learn.microsoft.com/en-us/rest/api/fabric/semanticmodel/items/get-semantic-model-definition) and [paginated reports](https://learn.microsoft.com/en-us/rest/api/fabric/paginatedreport/items/get-paginated-report-definition).
+3. In **Schedules → New job → Source**, enter a unique name such as **Nightly Documentation**. Paste workspace links or GUIDs into **Report workspaces**, one per line. Use a shared workspace. The workspace ID follows **/groups/** in a Power BI link. The app never searches the tenant for similarly named workspaces.
+4. For a thin report, add the model's workspace under **Additional model workspaces** if it is outside the report list. The job checks the dataset ID before using a link. Additional workspaces supply model metadata only. Shared models can appear in more than one guide. Paginated reports use the available RDL layout metadata. Hidden, unsupported or ambiguous bindings can limit coverage.
+5. Enter the directory (tenant) ID and application (client) ID. Prefer **Windows certificate**. Use the 40-character thumbprint of an unexpired RSA certificate in Current User › Personal whose private key this account can use without a prompt. Its public certificate must be registered with the Entra application. Alternatively choose **Application secret** and enter the secret value in the masked field. Replace credentials before expiry.
+6. The available report set depends on the service principal, capacity, license and item type. An interactive user can see a different inventory. Check the expected report count in a **Dry run**, especially for Premium Per User workspaces. A successful dry run cannot establish whether additional items are invisible to this identity.
+
+### Choose the output and GitHub destination
+
+1. In **Output**, choose a protected local folder on a fixed drive and select **Markdown + HTML**, **Markdown only** or **HTML only**. Optionally include eligible relationships and choose a corporate brand file. Changes to the brand or its logo require a new review. Keep output outside the installation folder.
+2. Jobs follow a recurring business policy. It includes eligible visible names, types and dependencies. Review these for confidential names before granting recurring access. Jobs exclude DAX and query text, role definitions, private review data, AI drafts and free-text descriptions. The job does not call an AI provider. Use the interactive guide generator for technical, editorial, PDF or Word output.
+3. Keep **Local files only** for a local job. For GitHub, choose **Private GitHub repository**, enter **owner/repository**, a dedicated folder such as **docs/power-bi** and an existing base branch such as **main**. Use a separate folder for each job. An empty repository needs its initial commit first.
+4. **Open a pull request** proposes a review branch for each distinct change. Review and merge in GitHub. Rerunning the same proposal reuses the verified open request. **Update a dedicated branch** publishes directly to a separate branch such as **published/guides**, creating it from the base on first use. Use this option when you want automatic delivery without a manual merge. The app never force-pushes or updates the base or default branch. [GitHub describes fast-forward updates](https://docs.github.com/en/rest/git/refs#update-a-reference).
+5. Prefer a **GitHub App** installed on the destination repository. Enter its client ID, the numeric installation ID and the path to its RSA private key in PEM format. Authorize repository Contents read and write. Add Pull requests read and write for review delivery. The job requests a short-lived installation token for the selected repository each run. See [GitHub App installation authentication](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app). Alternatively use a fine-grained **Repository token** with matching permissions. Rotate it before it expires. The job checks the repository ID and the token’s granted permissions before publishing.
+6. Leave **Allow removal of guides for missing reports** off initially. If an earlier report disappears, publication stops so you can check permissions. Turn it on only if a missing report should remove its managed files. A format change can remove previously generated files in the old format. Manual edits to managed files stop delivery. Other files are preserved.
+7. The repository receives a linked index and guide files under stable report paths, plus **d2docs.generated.json** to track ownership. Markdown starts at **README.md**, HTML at **index.html**. GitHub stores the HTML files. To use the interactive site, open the downloaded folder locally or host it separately. The app does not enable Pages. Repository history and copies can persist after deletion.
+
+### Review, schedule and monitor
+
+1. Start with **Schedule → On demand**. Choose **Review & save**. Check the report and model workspace IDs, principal, local folder, brand, repository, branch and removal choice. **Save job** authorizes this scope for future runs, including new reports. Use an account and destination appropriate for that access.
+2. Choose **Dry run**. The app reads definitions, renders in temporary storage and checks any repository. A GitHub App may request a temporary access token. No guides or Git changes are saved. **History** records the outcome. Use **Run now** when ready. Review the generated index, report count and any GitHub change.
+3. In **Schedule**, set **Daily**, **Weekdays** or **Weekly**, enter a local 24-hour time such as **06:30** and choose a day for weekly runs. Choose **Review & save → Save & schedule**. Check the next run in **Schedule**. The desktop app can be closed.
+4. The built-in Windows task runs under your signed-in Windows account, including when the screen is locked. It cannot run while you are signed out. It can catch up when Windows is next available. It uses the installed **d2docs.exe**, runs without elevation, stores no Windows password and does not overlap another run of the job. The Windows task has a six-hour limit. See [Windows interactive token tasks](https://learn.microsoft.com/en-us/windows/win32/taskschd/principal-logontype). For an existing unattended runner, choose **On demand** and run the CLI under its own configured Windows identity with that profile loaded.
+5. **History → Refresh** shows recent runs. Choose **Details** for report status, elapsed time, branch, commit, change count and the GitHub URL when available. **Open index** checks the local files first. Each run has its own index under the job's **runs** folder. Changed guides go in fresh folders under **guides**. An unchanged guide can be linked by several indexes. Keep these folders together.
+6. Choose **Pause** to remove the automatic trigger while retaining manual access. To resume, select a frequency and save again. Before moving a portable copy or uninstalling, pause its jobs. Keep both executables together. Reopen the new version and save to register the new location.
+
+### Understand results
+
+- **Generated** means a new guide was saved. **Unchanged** means the approved edition, brand, formats and existing guide files matched. A damaged guide is left intact and rebuilt in a new folder. Each run still reads current metadata.
+- **Checked** is a dry run. **Partial** means some evidence could not be verified. **Failed** means the report could not be processed. The job continues with other readable reports. A missing model, empty workspace, permission failure or inventory change can hold the entire GitHub delivery. Check workspace and model access, then run again.
+- Temporary Microsoft throttling, timeout or service responses can trigger up to two retries on read requests. A requested wait over 30 seconds ends that attempt. Credentials and GitHub writes are never retried by this read handler. For repeated failures, wait for the service to recover before trying again.
+- **Already current** means no repository update was necessary. **Review requested** identifies a pull request. **Published** confirms the dedicated branch. **Branch ready**, **Commit prepared** or **Unconfirmed** after an interrupted run means you should inspect GitHub before retrying. An interrupted request can have succeeded remotely.
+- If the workspace is too large, try one format or split the workspace selection across separate jobs and repository folders. GitHub delivery is bounded to 20,000 files and 128 MiB per batch, 32 MiB per guide and 16 MiB per file. A truncated repository tree or invalid ownership record stops publication.
+- The job, its credentials and run history are protected for this Windows account on this computer. Local guide files are ordinary files. Choose a restricted output folder. Keep secrets out of job names, arguments, JSON files, logs and source control. To rotate credentials, edit and save. A blank field keeps a matching stored credential. Save a job under the account that will run it. An active trial or perpetual license is required for both dry runs and generation.
+
+### Use the CLI
+
+The desktop and command line share the same jobs. Run these examples from PowerShell in the installed program folder, or add the full path to the executable. Choose a writable working folder for the JSON file. Job files contain settings only. **jobs template** creates a new file and refuses to overwrite an existing file.
+
+```powershell
+.\d2docs.exe jobs template --offline --out "$env:TEMP\d2d-example.json"
+```
+
+```powershell
+.\d2docs.exe jobs preview --file "$env:TEMP\d2d-example.json"
+```
+
+Inspect **result.permissions** and **result.job**. Copy **result.approval** from this preview to replace PREVIEW_DIGEST below. A changed or superseded preview must be reviewed again.
+
+```powershell
+.\d2docs.exe jobs save --file "$env:TEMP\d2d-example.json" --approve PREVIEW_DIGEST
+```
+
+```powershell
+.\d2docs.exe automate --job "Offline preview" --dry-run
+```
+
+```powershell
+.\d2docs.exe automate --job "Offline preview"
+```
+
+```powershell
+.\d2docs.exe jobs list
+```
+
+```powershell
+.\d2docs.exe jobs show --job "Offline preview"
+```
+
+```powershell
+.\d2docs.exe jobs history --job "Offline preview"
+```
+
+For a live job, omit **--offline** and replace every example ID, repository and folder before preview. Set **formats** to **both**, **md** or **html**. Use **certificateThumbprint** for a Windows certificate. Omit **gitHub** for local-only runs. In **gitHub**, omit **branch** for a pull request. Add **branch** to publish directly. For a GitHub App, set **appId** to its client ID and **installationId** to its numeric installation ID. Omit **schedule** for manual runs. Here is a weekly schedule field.
+
+```powershell
+"schedule": { "frequency": "weekly", "time": "06:30", "day": "Thursday" }
+```
+
+For other schedules use **daily** or **weekdays** without **day**. A saved schedule registers a task right away. A custom **D2DOCS_STATE_DIR** requires an external runner because a Windows trigger may inherit a different profile.
+
+When credentials are needed, append **--credentials-stdin** to **jobs save** and redirect one compact JSON line from a trusted secret provider. Supply only the fields needed for this job. Use **clientSecret** for a Microsoft secret and either **gitHubPrivateKey** for PEM text with JSON-escaped newlines or **gitHubToken** for a repository token. The masked desktop fields are an alternative. Never pass a secret as an argument.
+
+For example, after saving **Nightly Documentation** under the correct account, run the following command from an existing scheduler. Add **--approve SAVED_DIGEST** to pin a particular saved configuration.
+
+```powershell
+.\d2docs.exe automate --job "Nightly Documentation"
+```
+
+For **pause** and **delete**, replace SAVED_DIGEST with the current **result.approval** from **jobs show**. Pausing changes the saved configuration, so use **show** again before deleting.
+
+```powershell
+.\d2docs.exe jobs pause --job "Nightly Documentation" --approve SAVED_DIGEST
+```
+
+```powershell
+.\d2docs.exe jobs delete --job "Nightly Documentation" --approve SAVED_DIGEST
+```
+
+Exit 0 means success, 2 an incomplete run with some readable results, 3 a failed run or an invalid job, 4 a license or local access failure, and 130 cancellation. Check **result.publication**, **result.issues** and **result.reports** before treating a delivery as successful. The most recent 30 runs are displayed. The CLI output can contain report titles and local paths. Store it privately.
 
 ## Read the offline guide
 
@@ -665,7 +840,7 @@ Open **Table details** in a technical guide to filter storage modes or export th
 
 ## Use the command line
 
-Run **d2docs.exe** from a private local working folder. Replace the paths in these examples with your own. Use a new destination each time.
+Run **d2docs.exe** from a private local working folder. Replace the paths in these examples with your own. For individual builds, use a new destination each time. See **Scheduled workspace documentation** for **jobs** and **automate**.
 
 Check the license or the latest stable release without starting a trial. License status reports the kind, days left and expiration date where applicable. Verification never prints a key.
 
@@ -729,7 +904,7 @@ Keep **catalog.json** beside the second **manifest.json** to include current nam
 .\d2docs.exe build --bundle C:\Capture --profile technical --include-code dax,m,roles --formats html,csv --out C:\Private\Review
 ```
 
-Run **d2docs.exe --help** for publish and diff options. Publishing requires the signed policy and source, a repository preview and a separate digest confirmation. Supply the token via redirected standard input from a trusted credential provider. Keep secrets out of command arguments and files.
+Run **d2docs.exe --help** for publish and diff options. The one-guide **publish** command requires the signed policy and source, a repository preview and a separate digest confirmation. Supply the token via redirected standard input from a trusted credential provider. Keep secrets out of command arguments and files.
 
 Exit 0 indicates success. Exit 2 means a partial guide. Exit 3 indicates input, scope or approval errors. Exit 4 indicates a license, file, verification or service failure. Exit 130 means cancellation. Commands return one JSON result.
 
@@ -776,22 +951,22 @@ Keep the matching **d2docs.exe** next to the desktop executable for installation
 
 ## Optional setup and rollback
 
-**Install-1.1.0.exe** includes the desktop app, command line, offline manual, example guide and notices. Save setup outside the application folder. Use Windows x64 with .NET Framework 4.8. The app includes its own runtime. If you have a portable ZIP, extract it into a fresh folder.
+**Install-1.2.0.exe** includes the desktop app, command line, offline manual, example guide and notices. Save setup outside the application folder. Use Windows x64 with .NET Framework 4.8. The app includes its own runtime. If you have a portable ZIP, extract it into a fresh folder.
 
-Download **Install-1.1.0.exe** from the Death 2 Documentation release on GitHub. Before running setup, compare its SHA-256 with the value shown on that release.
+Download **Install-1.2.0.exe** from the [1.2.0 release on GitHub](https://github.com/gdeckler/Death2Documentation/releases/tag/v1.2.0). Compare its SHA-256 and the signing certificate fingerprint with the release notes before running setup.
 
 ### Choose who can use the app
 
 1. Start setup normally. **Just me** is selected by default. It uses **%LOCALAPPDATA%\Programs\Death 2\Documentation\Current** and the **Death 2 Documentation** Start menu shortcut. The personal installation itself needs no administrator approval. The optional Power BI button has a separate administrator review.
 2. For a shared PC, select **All users**. Review **%ProgramFiles%\Death 2\Documentation\Current**. Windows may ask for administrator approval when you install, update, restore or remove. Complete the terms or confirmation in the administrator window. The Start menu shortcut is **Death 2 Documentation (all users)**.
-3. Choose **Install 1.1.0** or **Update to 1.1.0**. After accepting the terms and completing setup, choose **Open app**. If a shortcut could not be created, open **Death 2 Documentation.exe** in the displayed folder.
+3. Choose **Install 1.2.0** or **Update to 1.2.0**. After accepting the terms and completing setup, choose **Open app**. If a shortcut could not be created, open **Death 2 Documentation.exe** in the displayed folder.
 4. Keep setup for maintenance. Choose the original scope to see its active and saved versions. Changing the selection alone leaves the installation alone. A shared installation makes the program available across accounts. Each account retains its own project library, trial or license and settings.
 
 If both copies exist, check the shortcut name. Installers before 1.0.0 created a personal copy. Choose **Just me** to update that copy in place. A second installation in **All users** leaves it intact. Close the app and CLI in every affected session before updating. A canceled Windows prompt makes no changes.
 
 ### Check the installer
 
-The Death 2 Software self-signed certificate covers **Install-1.1.0.exe**. Windows can show an unknown publisher or an untrusted certificate chain. Compare the signing certificate’s SHA-256 with the release notes. If either hash differs or a policy blocks setup, stop and ask your administrator. The app requires no change to Windows trust settings. The individual portable executables are unsigned.
+The Death 2 Software self-signed certificate covers **Install-1.2.0.exe**. Windows can show an unknown publisher or an untrusted certificate chain. In PowerShell, open the folder containing setup. Run **Get-FileHash .\Install-1.2.0.exe -Algorithm SHA256** for the file hash and **(Get-AuthenticodeSignature .\Install-1.2.0.exe).SignerCertificate.GetCertHashString("SHA256")** for the certificate fingerprint. If either value differs from the release notes or a policy blocks setup, stop and ask your administrator. The app requires no change to Windows trust settings. The individual desktop and command-line executables are unsigned.
 
 Use **"Death 2 Documentation.exe" --manual** to open help without starting a trial. Use **--license** or **--updates** to open those settings directly. The setup and help windows open on the primary display. You can always open a running Power BI Desktop instance through **Connect**.
 
@@ -876,13 +1051,15 @@ An interrupted release can be removed only if the complete stage still matches t
 
 Select **Dark mode** or **Light mode** in the sidebar. Your choice is stored separately from Death 2 Measures. Press **F1** and choose **Appearance** for preview cards. The guide has its own browser theme.
 
-**F1** opens this manual in a separate window. In the rule editor, connection picker, generator and library, F1 opens the related chapter. Keep the manual open beside the app and switch back to your work. Press F1 again in the same window to reuse the reader. Closing that window also closes its reader. **Ctrl+F** in the manual searches chapter titles and text. Use **Previous** and **Next chapter** to move through matching chapters. **Esc** closes help.
+**F1** opens this manual in a separate window. In the rule editor, connection picker, generator, Schedules and library, F1 opens the related chapter. Keep the manual open beside the app and switch back to your work. Press F1 again in the same window to reuse the reader. Closing that window also closes its reader. **Ctrl+F** in the manual searches chapter titles and text. Use **Previous** and **Next chapter** to move through matching chapters. **Esc** closes help.
 
-**Ctrl+L** opens the project library. **Ctrl+O** opens a file. **Ctrl+K** or **Ctrl+F** searches the dictionary. **Alt+Left** returns through object links. **F5** reopens the current source. **Ctrl+S** saves a private glossary copy. **Ctrl+E** opens the generator.
+**Ctrl+Q** opens Ask Your Model. **Ctrl+Shift+Q** opens Documentation quality assessment. **Ctrl+J** opens the AI wizard.
+
+**Ctrl+T** opens Schedules. **Ctrl+L** opens the project library. **Ctrl+O** opens a file. **Ctrl+K** or **Ctrl+F** searches the dictionary. **Alt+Left** returns through object links. **F5** reopens the current source. **Ctrl+S** saves a private glossary copy. **Ctrl+E** opens the generator.
 
 ## Troubleshooting
 
-**The app will not start.** Open **Death 2 Documentation.exe** from the product folder or extract the current Windows x64 ZIP into a fresh local folder. Older copies depended on neighboring files. The new executable includes its runtime and needs a writable Windows temporary directory. Allow time for the first launch. If Windows blocks the app, follow your organization's software policy. Keep any startup error code for diagnosis.
+**The app will not start.** Open **Death 2 Documentation.exe** from the product folder or extract the current Windows x64 ZIP into a fresh local folder. Older copies depended on neighboring files. The new executable includes its runtime and needs a writable Windows temporary directory. Allow time for the first launch. If Windows blocks the application, follow your organization's software policy. Keep any startup error code for diagnosis.
 
 **Access denied.** Confirm local authorization and choose a non-linked local working directory. Save output in a different directory from the source. The reader rejects network roots and reparse points.
 
@@ -953,6 +1130,8 @@ For a manual connection, enter a server name, named instance, host and port, Azu
 ## Power BI Service and Fabric
 
 Choose **Connect** and then **Power BI Service** or **Fabric capacity**. Use a work or school account that already has access. Both routes have been tested on two live workspaces with existing permissions. Each workspace can expose a different set of items.
+
+For unattended jobs, choose **Schedules** and use a service principal. See **Scheduled workspace documentation**. Interactive sign-in and job credentials are independent.
 
 ### Windows sign-in
 
