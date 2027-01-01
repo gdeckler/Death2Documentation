@@ -1,0 +1,195 @@
+{
+  "id": "death2documentation",
+  "repo": "Death2Documentation",
+  "repoId": 1514207899,
+  "ownerId": 14352511,
+  "name": "Death 2 Documentation",
+  "aliases": [
+    "D2Docs",
+    "D2D"
+  ],
+  "platform": "windows-x64",
+  "lifecycle": "public",
+  "manual": ".death2/support.json",
+  "stable": "1.2.0",
+  "versions": [
+    {
+      "label": "1.2.0",
+      "channel": "stable",
+      "commit": "5e9da06a4e36f4efa49a446201c87aeb8065c873",
+      "tag": "v1.2.0",
+      "date": "2027-01-01"
+    }
+  ],
+  "documents": [
+    {
+      "id": "install",
+      "title": "Install or start Death 2 Documentation",
+      "keywords": "setup Windows x64 portable ZIP app will not open",
+      "locale": "en",
+      "reviewed": "2027-01-01",
+      "kind": "installation",
+      "source": "1.2.0",
+      "scope": {
+        "exact": "1.2.0"
+      },
+      "path": "support/install.md"
+    },
+    {
+      "id": "ribbon",
+      "title": "Add the Power BI External Tools button",
+      "keywords": "missing ribbon registration administrator just me",
+      "locale": "en",
+      "reviewed": "2027-01-01",
+      "kind": "installation",
+      "source": "1.2.0",
+      "scope": {
+        "exact": "1.2.0"
+      },
+      "path": "support/ribbon.md"
+    },
+    {
+      "id": "open",
+      "title": "Choose a saved report or model definition",
+      "keywords": "open file PBIP PBIX PBIT thin project.json TMDL",
+      "locale": "en",
+      "reviewed": "2027-01-01",
+      "kind": "guide",
+      "source": "1.2.0",
+      "scope": {
+        "exact": "1.2.0"
+      },
+      "path": "support/open.md"
+    },
+    {
+      "id": "layout",
+      "title": "Recover missing pages in a Desktop connection",
+      "keywords": "include saved layout find running instances model only visuals",
+      "locale": "en",
+      "reviewed": "2027-01-01",
+      "kind": "troubleshooting",
+      "source": "1.2.0",
+      "scope": {
+        "exact": "1.2.0"
+      },
+      "path": "support/layout.md"
+    },
+    {
+      "id": "lineage",
+      "title": "Trace a field through the dictionary",
+      "keywords": "search Ctrl K lineage inputs used by visual consumers",
+      "locale": "en",
+      "reviewed": "2027-01-01",
+      "kind": "guide",
+      "source": "1.2.0",
+      "scope": {
+        "exact": "1.2.0"
+      },
+      "path": "support/lineage.md"
+    },
+    {
+      "id": "glossary",
+      "title": "Approve a business glossary definition",
+      "keywords": "owner alias term object link stale review queue",
+      "locale": "en",
+      "reviewed": "2027-01-01",
+      "kind": "guide",
+      "source": "1.2.0",
+      "scope": {
+        "exact": "1.2.0"
+      },
+      "path": "support/glossary.md"
+    },
+    {
+      "id": "readiness",
+      "title": "Understand the documentation readiness score",
+      "keywords": "written approved draft missing quality assessment percent",
+      "locale": "en",
+      "reviewed": "2027-01-01",
+      "kind": "guide",
+      "source": "1.2.0",
+      "scope": {
+        "exact": "1.2.0"
+      },
+      "path": "support/readiness.md"
+    },
+    {
+      "id": "business",
+      "title": "Generate a business guide locally",
+      "keywords": "Ctrl E business audience selection matching export values",
+      "locale": "en",
+      "reviewed": "2027-01-01",
+      "kind": "guide",
+      "source": "1.2.0",
+      "scope": {
+        "exact": "1.2.0"
+      },
+      "path": "support/business.md"
+    },
+    {
+      "id": "relationships",
+      "title": "Restore missing guide relationships",
+      "keywords": "joins connections eligible links HTML hidden tables",
+      "locale": "en",
+      "reviewed": "2027-01-01",
+      "kind": "troubleshooting",
+      "source": "1.2.0",
+      "scope": {
+        "exact": "1.2.0"
+      },
+      "path": "support/relationships.md"
+    },
+    {
+      "id": "technical",
+      "title": "Choose what to include in a private technical guide",
+      "keywords": "screened DAX Power Query role restrictions practice review",
+      "locale": "en",
+      "reviewed": "2027-01-01",
+      "kind": "guide",
+      "source": "1.2.0",
+      "scope": {
+        "exact": "1.2.0"
+      },
+      "path": "support/technical.md"
+    },
+    {
+      "id": "folder",
+      "title": "Resolve an existing report folder name",
+      "keywords": "output path file already exists access denied local guides",
+      "locale": "en",
+      "reviewed": "2027-01-01",
+      "kind": "troubleshooting",
+      "source": "1.2.0",
+      "scope": {
+        "exact": "1.2.0"
+      },
+      "path": "support/folder.md"
+    },
+    {
+      "id": "baseline",
+      "title": "Compare two generated guides",
+      "keywords": "baseline manifest.json changes.md audience revisions",
+      "locale": "en",
+      "reviewed": "2027-01-01",
+      "kind": "guide",
+      "source": "1.2.0",
+      "scope": {
+        "exact": "1.2.0"
+      },
+      "path": "support/baseline.md"
+    },
+    {
+      "id": "pdf",
+      "title": "Recover an unavailable PDF option",
+      "keywords": "Edge Chrome browser offline Word HTML",
+      "locale": "en",
+      "reviewed": "2027-01-01",
+      "kind": "troubleshooting",
+      "source": "1.2.0",
+      "scope": {
+        "exact": "1.2.0"
+      },
+      "path": "support/pdf.md"
+    }
+  ]
+}
